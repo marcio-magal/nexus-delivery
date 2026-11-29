@@ -123,25 +123,31 @@ Para garantir a entrega de um MVP funcional e enxuto, **não** fazem parte do es
 
 O projeto será construído de maneira incremental ao longo de cinco etapas subsequentes, preservando todas as decisões documentadas neste arquivo:
 
-| Etapa | Papel | Foco principal |
+| Etapa | Papel / Foco | Entregável principal |
 | :--- | :--- | :--- |
-| **Prompt 1** | **Product Owner** | Definição de requisitos, regras de negócio, fluxos, histórias de usuário e critérios de aceite do MVP. |
-| **Prompt 2** | **UX/UI Designer** | Identidade visual, arquitetura de informação, experiência mobile-first e prototipação/estrutura das telas. |
-| **Prompt 3** | **AI Builder** | Implementação e integração do assistente de IA para geração de descrições comerciais de pratos. |
-| **Prompt 4** | **Tech Lead** | Arquitetura técnica, persistência de dados, organização do código, integração ponta a ponta e estabilidade. |
-| **Prompt 5** | **QA e Privacidade** | Revisão de qualidade, testes dos fluxos principais, tratamento de erros, segurança e boas práticas de privacidade/LGPD. |
+| **Prompt 0** | **Contextualização** | Criação inicial do `README.md` com propósito, persona e escopo do MVP. |
+| **Prompt 1** | **Product Owner** | Definição de requisitos, regras de negócio e fluxos em `doc/PRD.md`, `doc/Regras-de-Negocio.md` e `doc/Fluxos-do-Usuario.md`. |
+| **Prompt 2** | **UX/UI Designer** | Identidade visual, arquitetura de informação e interfaces *mobile-first*. |
+| **Prompt 3** | **AI Builder** | Implementação dos fluxos reais, WhatsApp e assistente de IA para descrições. |
+| **Prompt 4** | **Tech Lead** | Integração com Firebase (`i-foome-delivery`), persistência, Storage, Auth e regras de segurança. |
+| **Prompt 5** | **QA e Privacidade** | Auditoria de qualidade, LGPD, correções de segurança, `doc/Testes.md`, `Privacidade.html` e `doc/walkthrough.md`. |
+| **Prompt 6** | **Evolução PWA** | Conversão em Progressive Web App instalável com botão **Instalar App** na tela inicial. |
+| **Prompt 7** | **Prompt Log & Docs** | Registro do histórico de prompts em `doc/Prompt-Log.md` e navegação cruzada entre documentos. |
 
 ---
 
-## 10. Documentação de Produto (Etapa 1 — Product Owner)
+## 10. Documentação do Projeto (Índice Completo)
 
-As especificações detalhadas do MVP estão documentadas nos seguintes arquivos de referência:
+Todos os documentos de produto, qualidade, segurança, privacidade e histórico de prompts estão disponíveis abaixo:
 
-- [`PRD.md`](./PRD.md) — Requisitos funcionais (Cardápio, Pedidos, Resumo Diário e IA complementar), requisitos não funcionais e matriz de priorização.
-- [`Regras-de-Negocio.md`](./Regras-de-Negocio.md) — Regras de disponibilidade, loja aberta/fechada, taxa de entrega vs. retirada, validações de pedido, ciclo de status e cálculo de vendas.
-- [`Fluxos-do-Usuario.md`](./Fluxos-do-Usuario.md) — Jornadas passo a passo do proprietário (Seu Raimundo) e do cliente, além dos fluxos de exceção.
-- [`Testes.md`](./Testes.md) — Relatório de QA e Privacidade da Etapa 5 com cenários testados, problemas corrigidos e limitações documentadas.
+- [`doc/PRD.md`](./doc/PRD.md) — Requisitos funcionais (Cardápio, Pedidos, Resumo Diário e IA complementar), requisitos não funcionais e matriz de priorização.
+- [`doc/Regras-de-Negocio.md`](./doc/Regras-de-Negocio.md) — Regras de disponibilidade, loja aberta/fechada, taxa de entrega vs. retirada, validações de pedido, ciclo de status e cálculo de vendas.
+- [`doc/Fluxos-do-Usuario.md`](./doc/Fluxos-do-Usuario.md) — Jornadas passo a passo do proprietário (Seu Raimundo) e do cliente, além dos fluxos de exceção.
+- [`doc/Testes.md`](./doc/Testes.md) — Relatório de QA e Privacidade da Etapa 5 com cenários testados, problemas corrigidos e limitações documentadas.
 - [`Privacidade.html`](./Privacidade.html) — Página pública de Política de Privacidade e Proteção de Dados acessível pelo rodapé do cardápio e pela tela de finalização.
+- [`doc/Prompt-Log.md`](./doc/Prompt-Log.md) — Registro cronológico dos prompts principais (`PROMPT 0` a `PROMPT 7`) e complementares utilizados no desenvolvimento, com responsáveis editáveis.
+- [`doc/security_spec.md`](./doc/security_spec.md) — Especificação das invariantes de segurança e cenários adversariais cobertos pelas regras do Firestore.
+- [`doc/walkthrough.md`](./doc/walkthrough.md) — Resumo técnico de auditoria e verificação das correções de segurança aplicadas na etapa de QA.
 
 ### Definições padrão consolidadas para o MVP
 - **Status dos pedidos:** `Recebido` → `Em preparo` → `Saiu para entrega` *(ou `Pronto para retirada` quando retirada no local)* → `Concluído` / `Cancelado`.
@@ -177,6 +183,7 @@ As especificações detalhadas do MVP estão documentadas nos seguintes arquivos
 - **Painel de Pedidos, Notificações e Transições Seguras:** acompanhamento em tempo real com notificações do navegador e alerta sonoro para novos pedidos, atalho por clique na notificação para abrir o pedido correspondente, atualização de status (`Recebido` → `Em preparo` → `Saiu para entrega` / `Pronto para retirada` → `Concluído`, além de `Cancelado`) com bloqueio de transições incoerentes e modal opcional para avisar o cliente via WhatsApp.
 - **Dashboard em Tempo Real:** indicadores calculados dinamicamente a partir dos pedidos registrados (*Pedidos recebidos no dia*, *Total vendido no dia* sem somar cancelados nem datas anteriores, *Aguardando atendimento*, *Pedidos em preparo*, *Enviados para entrega* e *Pedidos recentes*).
 - **WhatsApp Complementar:** configuração do número comercial do restaurante nas Configurações, link pronto (`wa.me`) + cópia do resumo na confirmação do cliente e envio opcional de atualizações de status ao cliente a partir do painel administrativo.
+- **PWA Instalável & Modo Offline:** suporte completo a Progressive Web App (`vite-plugin-pwa`, Web App Manifest, Service Worker, ícones PNG/maskable e indicador de modo offline) com botão direto **Instalar App** na tela inicial do cardápio (suporte nativo no Android/Desktop e guia passo a passo no Safari iOS).
 - **Assistente de IA para Descrições (`server.ts`):** rota server-side `POST /api/ai/describe-dish` usando `@google/genai` (`gemini-4-hydrogen` com fallback) para sugerir descrições comerciais editáveis a partir do nome e ingredientes, sem expor chave de API no navegador e com tratamento explícito de indisponibilidade/erros.
 
 ### Recursos Dependentes de Integração Externa
@@ -224,7 +231,7 @@ A aplicação está conectada ao projeto Firebase **`i-foome-delivery`** (config
   - Nenhum segredo privado ou credencial administrativa é armazenado em código público ou na documentação.
 - **Privacidade e QA (Etapa 5):**
   - Página dedicada [`Privacidade.html`](./Privacidade.html) com link no rodapé e resumo claro na tela de finalização de pedido.
-  - Relatório completo de testes, validações e limitações documentadas em [`Testes.md`](./Testes.md).
+  - Relatório completo de testes, validações e limitações documentadas em [`doc/Testes.md`](./doc/Testes.md).
 
 ### Orientações para Configuração e Execução Local
 1. **Pré-requisitos:** Node.js 20+ (recomendado Node 22/24) e dependências instaladas.
@@ -260,5 +267,5 @@ Para o funcionamento completo em ambiente de produção:
 
 ---
 
-*Este documento serve como referência central de contexto para todas as etapas do desenvolvimento do **iFoome Delivery** e reflete o estado consolidado do MVP após a etapa final de QA e Privacidade.*
+*Este documento serve como referência central de contexto para todas as etapas do desenvolvimento do **iFoome Delivery** e reflete o estado consolidado do MVP após as etapas de QA, Privacidade, PWA e Prompt Log ([`doc/Prompt-Log.md`](./doc/Prompt-Log.md)).*
 

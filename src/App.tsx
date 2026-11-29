@@ -26,6 +26,7 @@ import {
 import { authService } from './services/authService';
 import { dataStore } from './services/dataStore';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { OfflineIndicator } from './components/OfflineIndicator';
 import { PublicMenuPage } from './components/public/PublicMenuPage';
 import { AdminLoginView } from './components/admin/AdminLoginView';
 import { AdminLayout } from './components/admin/AdminLayout';
@@ -494,6 +495,7 @@ export default function App() {
   return (
     <ErrorBoundary>
       <AppContent />
+      <OfflineIndicator />
     </ErrorBoundary>
   );
 }

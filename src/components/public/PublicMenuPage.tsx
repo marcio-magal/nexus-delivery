@@ -36,6 +36,7 @@ import {
 import { formatCurrency } from '../../utils/format';
 import { BrandMark } from '../BrandMark';
 import { DishImage } from '../DishImage';
+import { PWAInstallButton } from '../PWAInstallButton';
 import { CheckoutView } from './CheckoutView';
 import { OrderConfirmationView } from './OrderConfirmationView';
 
@@ -304,12 +305,14 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
             </div>
           )}
 
-          {/* Ações do Topo: Localização & Carrinho */}
+          {/* Ações do Topo: Localização, Instalar App & Carrinho */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <div className="hidden lg:flex items-center gap-2 bg-slate-800/60 px-3.5 py-2 rounded-xl border border-slate-700/50 text-xs text-slate-300">
               <MapPin className="w-3.5 h-3.5 text-orange-500 shrink-0" aria-hidden="true" />
               <span className="truncate max-w-[170px]">{store.address}</span>
             </div>
+
+            <PWAInstallButton variant="header" appName={store.name} />
 
             <button
               type="button"
@@ -425,6 +428,10 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
                 <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
                   {store.subtitle}
                 </p>
+
+                <div className="mt-4 flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+                  <PWAInstallButton variant="hero" appName={store.name} />
+                </div>
               </div>
 
               <div className="flex items-center gap-4 z-10 shrink-0">

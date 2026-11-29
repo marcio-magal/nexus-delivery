@@ -1,5 +1,7 @@
 # Regras de Negócio | iFoome Delivery
 
+[← Voltar para o README.md](../README.md)
+
 Este documento define as regras operacionais do **iFoome Delivery**, pensadas para a rotina de uma pequena marmitaria operada pelo celular, garantindo previsibilidade, integridade financeira e simplicidade.
 
 ---
@@ -103,3 +105,7 @@ Caso o proprietário ainda não tenha personalizado o estabelecimento no primeir
 | Taxa de entrega fixa | `R$ 5,00` | Sim (aceita `R$ 0,00`) |
 | Categorias iniciais | `Marmitas`, `Pratos do Dia`, `Acompanhamentos`, `Bebidas`, `Sobremesas` | Sim (seleção no cadastro) |
 | Formas de pagamento | `Pix`, `Dinheiro`, `Cartão` | Definido no sistema (simples) |
+
+---
+
+[← Voltar para o README.md](../README.md)

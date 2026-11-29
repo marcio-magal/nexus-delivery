@@ -1,5 +1,7 @@
 # Security Specification — iFoome Delivery Firestore Rules
 
+[← Voltar para o README.md](../README.md)
+
 ## 1. Data Invariants
 1. **Default Deny:** Any path not explicitly matched is denied for both read and write.
 2. **Restaurant Config Integrity:** Only an active verified administrator (`isAdmin()`) can create or update `/restaurants/default`. Public clients can only read `/restaurants/default` (`get`), never `list` or modify it.
@@ -20,3 +22,7 @@
 10. **Non-Admin Password Hash Read:** `get /adminSecurity/config` by a non-admin signed-in user -> DENIED.
 11. **Wrong Password Admin Self-Promotion:** `create /admins/{uid}` with `role: 'admin'` and invalid `passwordHash` -> DENIED.
 12. **ID Poisoning / Resource Exhaustion:** `create /orders/{1500_char_id}` or `name` exceeding `maxLength` -> DENIED (`isValidId` and `.size()` limits).
+
+---
+
+[← Voltar para o README.md](../README.md)

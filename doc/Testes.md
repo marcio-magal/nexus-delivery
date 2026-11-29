@@ -1,5 +1,7 @@
 # Relatório de QA e Privacidade — Testes.md
 
+[← Voltar para o README.md](../README.md)
+
 Este documento registra a etapa final de **Qualidade (QA), Segurança e Privacidade** do MVP **Nexus Delivery (iFoome Delivery)** para apresentação na **Kodie Academy**.
 
 > **Critério de honestidade:** apenas cenários efetivamente executados e verificados nesta etapa são marcados como **Aprovado**. Fluxos que dependem de autenticação interativa Google/Firebase Auth em navegador real ou de publicação no Console do Firebase estão explicitamente sinalizados como **Verificado por análise de código/regras — pendente validação interativa autenticada** ou **Pendente configuração externa**.
@@ -116,3 +118,7 @@ Durante esta etapa foram realizadas as seguintes verificações reais no projeto
    - No GitHub Pages (somente estático), o botão de IA informa amigavelmente a indisponibilidade sem afetar nenhum fluxo de cardápio ou pedidos; com servidor Node.js (`localhost` ou hospedagem full-stack) e `GEMINI_API_KEY` configurada, o recurso opera normalmente.
 5. **Dependência transitiva `@grpc/grpc-js` no `bun audit` *(Baixo impacto em SPA navegador)*:**
    - Subdependência do pacote `firebase` usada apenas em ambientes Node gRPC, sem execução direta no navegador do cliente.
+
+---
+
+[← Voltar para o README.md](../README.md)
