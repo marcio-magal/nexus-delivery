@@ -2,7 +2,7 @@
 
 [← Voltar para o README.md](../README.md)
 
-Este documento registra a etapa final de **Qualidade (QA), Segurança e Privacidade** do MVP **Nexus Delivery (iFoome Delivery)** para apresentação na **Kodie Academy**.
+Este documento registra a etapa final de **Qualidade (QA), Segurança e Privacidade** do MVP **Nexus Delivery** para apresentação na **Kodie Academy**.
 
 > **Critério de honestidade:** apenas cenários efetivamente executados e verificados nesta etapa são marcados como **Aprovado**. Fluxos que dependem de autenticação interativa Google/Firebase Auth em navegador real ou de publicação no Console do Firebase estão explicitamente sinalizados como **Verificado por análise de código/regras — pendente validação interativa autenticada** ou **Pendente configuração externa**.
 

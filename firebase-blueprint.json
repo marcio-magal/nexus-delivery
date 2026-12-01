@@ -2,7 +2,7 @@
   "entities": {
     "Restaurant": {
       "title": "Restaurante",
-      "description": "Configurações públicas e operacionais do estabelecimento no iFoome Delivery.",
+      "description": "Configurações públicas e operacionais do estabelecimento no Nexus Delivery.",
       "type": "object",
       "properties": {
         "id": {

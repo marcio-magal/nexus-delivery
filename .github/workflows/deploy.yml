@@ -1,4 +1,4 @@
-name: Deploy iFoome Delivery (develop)
+name: Deploy Nexus Delivery (develop)
 
 on:
   push:

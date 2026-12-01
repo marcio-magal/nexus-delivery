@@ -1,8 +1,8 @@
-# Prompt Log — iFoome Delivery
+# Prompt Log — Nexus Delivery
 
 [← Voltar para o README.md](../README.md)
 
-Este documento registra o histórico estruturado dos principais prompts executados durante o desenvolvimento do MVP **iFoome Delivery (Nexus Delivery)** para o desafio da **Kodie Academy**, desde a contextualização inicial até a conversão em PWA, correções finais e consolidação da documentação.
+Este documento registra o histórico estruturado dos principais prompts executados durante o desenvolvimento do MVP **Nexus Delivery** para o desafio da **Kodie Academy**, desde a contextualização inicial até a conversão em PWA, correções finais e consolidação da documentação.
 
 > **Observação para a equipe:** Os campos de **Responsável** estão preenchidos com um marcador genérico (`[Nome do Responsável — editar manualmente]`) para que cada integrante da equipe insira seu nome antes da entrega final.
 >
@@ -14,7 +14,7 @@ Este documento registra o histórico estruturado dos principais prompts executad
 
 | Ordem | Identificação | Categoria | Responsável |
 | :--- | :--- | :--- | :--- |
-| 1 | **PROMPT 0** — Contextualização do Projeto | Estrutural | `[Nome do Responsável — editar manualmente]` |
+| 1 | **PROMPT 0** — Contextualização do Projeto | Estrutural | `Mácio Magalhães` |
 | 2 | **PROMPT 1** — Product Owner | Estrutural | `[Nome do Responsável — editar manualmente]` *(Product Owner)* |
 | 3 | **PROMPT 2** — UX/UI Designer | Estrutural | `[Nome do Responsável — editar manualmente]` *(UX/UI Designer)* |
 | 4 | **PROMPT 3** — AI Builder | Estrutural | `[Nome do Responsável — editar manualmente]` *(AI Builder)* |
@@ -27,17 +27,17 @@ Este documento registra o histórico estruturado dos principais prompts executad
 
 ---
 
-## 1. PROMPT 0 — Contextualização do Projeto iFoome Delivery
+## 1. PROMPT 0 — Contextualização do Projeto Nexus Delivery
 
 - **Categoria:** Prompt Estrutural (Alinhamento Inicial)
 - **Responsável:** `[Nome do Responsável — editar manualmente]`
 - **Resumo do objetivo e entregas:** Apresentação do problema de pequenas marmitarias, definição da persona principal (**Seu Raimundo**), delimitação do escopo do MVP e criação inicial do [`README.md`](../README.md) como referência central de contexto.
 
 ```text
-PROMPT 0 — CONTEXTUALIZAÇÃO DO PROJETO iFoome Delivery
+PROMPT 0 — CONTEXTUALIZAÇÃO DO PROJETO Nexus Delivery
 Antes de iniciar qualquer desenvolvimento, leia atentamente as instruções a seguir e compreenda o propósito do projeto.
 1. Contexto
-Estamos desenvolvendo o iFoome Delivery, uma aplicação web voltada para pequenos restaurantes, marmitarias e estabelecimentos que atualmente recebem pedidos principalmente pelo WhatsApp, sem possuir um cardápio digital ou um sistema organizado para administrar suas vendas.
+Estamos desenvolvendo o Nexus Delivery, uma aplicação web voltada para pequenos restaurantes, marmitarias e estabelecimentos que atualmente recebem pedidos principalmente pelo WhatsApp, sem possuir um cardápio digital ou um sistema organizado para administrar suas vendas.
 Este projeto faz parte de um desafio prático de desenvolvimento de um MVP funcional com auxílio de inteligência artificial, promovido pela Kodie Academy.
 O desenvolvimento será realizado em equipe, com responsabilidades distribuídas entre Product Owner, UX/UI Designer, AI Builder, Tech Lead e QA/Privacidade.
 Você será utilizado como ferramenta de desenvolvimento ao longo de várias etapas. Portanto, é fundamental manter a coerência entre as funcionalidades, a identidade visual e a arquitetura do projeto.
@@ -49,7 +49,7 @@ Isso pode provocar:
 * Falta de organização do cardápio.
 * Dificuldade para calcular o total vendido no dia.
 * Dependência de anotações manuais.
-O iFoome pretende simplificar essa rotina, oferecendo uma ferramenta digital acessível e fácil de utilizar.
+O Nexus pretende simplificar essa rotina, oferecendo uma ferramenta digital acessível e fácil de utilizar.
 3. Persona principal
 Seu Raimundo: proprietário de uma pequena marmitaria que vende aproximadamente 60 marmitas por dia.
 Atualmente, recebe pedidos pelo WhatsApp, anota as informações manualmente e precisa administrar sozinho a produção e as entregas.
@@ -133,15 +133,15 @@ Finalize esta etapa e aguarde o próximo prompt.
 
 ---
 
-## 2. PROMPT 1 — Product Owner | iFoome Delivery
+## 2. PROMPT 1 — Product Owner | Nexus Delivery
 
 - **Categoria:** Prompt Estrutural (Etapa 1 — Produto)
 - **Responsável:** `[Nome do Responsável — editar manualmente]` *(Product Owner)*
 - **Resumo do objetivo e entregas:** Especificação funcional, priorização do MVP e definição das regras de negócio e jornadas do usuário nos arquivos [`PRD.md`](./PRD.md), [`Regras-de-Negocio.md`](./Regras-de-Negocio.md) e [`Fluxos-do-Usuario.md`](./Fluxos-do-Usuario.md), além da atualização do [`README.md`](../README.md).
 
 ```text
-PROMPT 1 — PRODUCT OWNER | iFoome Delivery
-Agora iniciaremos a primeira etapa de desenvolvimento do iFoome Delivery.
+PROMPT 1 — PRODUCT OWNER | Nexus Delivery
+Agora iniciaremos a primeira etapa de desenvolvimento do Nexus Delivery.
 Antes de realizar qualquer alteração, leia o README.md criado na etapa anterior e analise os arquivos existentes no projeto.
 Você deverá assumir a perspectiva de um Product Owner (PO), responsável por compreender o problema, organizar os requisitos, definir prioridades e garantir que o produto não perca seu propósito.
 1. Objetivo desta etapa
@@ -229,15 +229,15 @@ Ao concluir, apresente um resumo dos requisitos definidos e aguarde o próximo p
 
 ---
 
-## 3. PROMPT 2 — UX/UI Designer | iFoome Delivery
+## 3. PROMPT 2 — UX/UI Designer | Nexus Delivery
 
 - **Categoria:** Prompt Estrutural (Etapa 2 — Design e Interface)
 - **Responsável:** `[Nome do Responsável — editar manualmente]` *(UX/UI Designer)*
-- **Resumo do objetivo e entregas:** Criação da identidade visual do iFoome Delivery (paleta `#F47B35`, `#D94B3D`, `#FFF8EF`, `#382B25`, tipografia legível e algarismos tabulares), prototipação navegável das áreas pública e administrativa e foco *mobile-first* acessível.
+- **Resumo do objetivo e entregas:** Criação da identidade visual do Nexus Delivery (paleta `#F47B35`, `#D94B3D`, `#FFF8EF`, `#382B25`, tipografia legível e algarismos tabulares), prototipação navegável das áreas pública e administrativa e foco *mobile-first* acessível.
 
 ```text
-PROMPT 2 — UX/UI DESIGNER | iFoome Delivery
-Vamos iniciar a etapa de UX/UI Design do iFoome Delivery.
+PROMPT 2 — UX/UI DESIGNER | Nexus Delivery
+Vamos iniciar a etapa de UX/UI Design do Nexus Delivery.
 Antes de começar, leia o README.md, o PRD.md, as Regras-de-Negocio.md e os Fluxos-do-Usuario.md.
 Assuma a perspectiva de um profissional UX/UI Designer, responsável por planejar a experiência do usuário, a organização das telas, a identidade visual e a facilidade de utilização.
 1. Objetivo desta etapa
@@ -245,14 +245,14 @@ Desenvolver a identidade visual e implementar a interface do sistema, respeitand
 O resultado deverá ser moderno, bonito, profissional e, acima de tudo, simples de utilizar.
 Lembre-se da persona principal: Seu Raimundo, que precisa administrar aproximadamente 60 pedidos por dia e utilizar o sistema pelo celular, muitas vezes enquanto trabalha na cozinha.
 2. Identidade visual
-Crie uma identidade visual própria para o iFoome Delivery.
+Crie uma identidade visual própria para o Nexus Delivery.
 A marca deverá transmitir:
 * Praticidade.
 * Confiança.
 * Agilidade.
 * Proximidade com pequenos empreendedores.
 * Relação com alimentação e delivery.
-O nome iFoome deverá possuir destaque na identidade visual.
+O nome Nexus deverá possuir destaque na identidade visual.
 Sugestão de paleta
 Utilize a seguinte paleta.
 Energia e alimentação
@@ -336,15 +336,15 @@ Preserve o projeto para continuidade na próxima etapa.
 
 ---
 
-## 4. PROMPT 3 — AI Builder | iFoome Delivery
+## 4. PROMPT 3 — AI Builder | Nexus Delivery
 
 - **Categoria:** Prompt Estrutural (Etapa 3 — Implementação Funcional e IA)
 - **Responsável:** `[Nome do Responsável — editar manualmente]` *(AI Builder)*
 - **Resumo do objetivo e entregas:** Implementação completa dos fluxos interativos de cardápio, carrinho, checkout, painel de pedidos, dashboard em tempo real, encaminhamento via WhatsApp e assistente de IA para geração de descrições comerciais no servidor (`POST /api/ai/describe-dish`) sem expor chave de API no cliente.
 
 ```text
-PROMPT 3 — AI BUILDER | iFoome Delivery
-Agora iniciaremos a etapa de implementação funcional do iFoome Delivery.
+PROMPT 3 — AI BUILDER | Nexus Delivery
+Agora iniciaremos a etapa de implementação funcional do Nexus Delivery.
 Leia toda a documentação existente e analise cuidadosamente a aplicação desenvolvida até aqui.
 Assuma a perspectiva de um AI Builder, responsável por transformar os requisitos e as interfaces em funcionalidades reais, utilizando geração e revisão de código assistidas por IA.
 1. Objetivo desta etapa
@@ -464,15 +464,15 @@ OBS: Você não deve solicitar conexão com o Firebase ainda, apenas implemente 
 
 ---
 
-## 5. PROMPT 4 — Tech Lead | iFoome Delivery
+## 5. PROMPT 4 — Tech Lead | Nexus Delivery
 
 - **Categoria:** Prompt Estrutural (Etapa 4 — Persistência, Auth, Storage e Segurança)
 - **Responsável:** `[Nome do Responsável — editar manualmente]` *(Tech Lead)*
 - **Resumo do objetivo e entregas:** Integração ao projeto Firebase existente (`i-foome-delivery`) com Cloud Firestore em tempo real, Firebase Storage para fotos dos pratos e logotipo, autenticação administrativa com troca de senha, regras de segurança (`firestore.rules` / `storage.rules`) e atualização da documentação técnica.
 
 ```text
-PROMPT 4 — TECH LEAD | iFoome Delivery
-Vamos iniciar a etapa de integração e consolidação técnica do iFoome Delivery.
+PROMPT 4 — TECH LEAD | Nexus Delivery
+Vamos iniciar a etapa de integração e consolidação técnica do Nexus Delivery.
 Assuma a perspectiva de um Tech Lead, responsável por garantir que as funcionalidades estejam corretamente conectadas, que os dados sejam armazenados de maneira persistente e que o sistema tenha uma estrutura organizada e segura.
 Antes de qualquer alteração, analise todo o projeto e leia sua documentação.
 Não reconstrua a aplicação. Trabalhe sobre o que já existe.
@@ -786,12 +786,12 @@ Error: WebSocket closed without opened.
 - **Resumo do objetivo e entregas:** Criação deste arquivo `Prompt-Log.md` consolidando todos os prompts principais (`PROMPT 0` a `PROMPT 7`) e os prompts complementares relevantes da conversa com identificadores genéricos de responsável, além da atualização do [`README.md`](../README.md) com links para toda a documentação e inclusão de links de retorno ao `README.md` nos demais documentos do projeto.
 
 ```text
-PROMPT 7 — CRIAÇÃO DO PROMPT LOG | iFoome Delivery
-Estamos finalizando a documentação exigida pela equipe da Kodie Academy para a entrega do MVP do iFoome Delivery.
+PROMPT 7 — CRIAÇÃO DO PROMPT LOG | Nexus Delivery
+Estamos finalizando a documentação exigida pela equipe da Kodie Academy para a entrega do MVP do Nexus Delivery.
 Antes de realizar qualquer alteração, leia o README.md, os demais documentos existentes na raiz do projeto (PRD.md, Regras-de-Negocio.md, Fluxos-do-Usuario.md, Testes.md, Privacidade.html, walkthrough.md e security_spec.md) e analise o arquivo com os prompts principais do projeto, além do histórico disponível nesta conversa.
 
 1. Objetivo desta etapa
-Criar o documento Prompt-Log.md na raiz do projeto contendo o histórico organizado dos principais prompts utilizados no desenvolvimento do iFoome Delivery, e estabelecer navegação cruzada (links) entre o README.md e toda a documentação do repositório.
+Criar o documento Prompt-Log.md na raiz do projeto contendo o histórico organizado dos principais prompts utilizados no desenvolvimento do Nexus Delivery, e estabelecer navegação cruzada (links) entre o README.md e toda a documentação do repositório.
 Não altere o código-fonte da aplicação e não remova conteúdos já existentes nos documentos.
 
 2. Seleção e organização dos prompts no Prompt-Log.md

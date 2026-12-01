@@ -1,4 +1,4 @@
-# Security Specification — iFoome Delivery Firestore Rules
+# Security Specification — Nexus Delivery Firestore Rules
 
 [← Voltar para o README.md](../README.md)
 

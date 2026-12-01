@@ -1,8 +1,8 @@
-# Fluxos do Usuário | iFoome Delivery
+# Fluxos do Usuário | Nexus Delivery
 
 [← Voltar para o README.md](../README.md)
 
-Este documento descreve os dois fluxos principais do **iFoome Delivery**, estruturados para uso ágil em dispositivos móveis (smartphones), tanto para **Seu Raimundo** na cozinha quanto para os **clientes** que fazem pedidos.
+Este documento descreve os dois fluxos principais do **Nexus Delivery**, estruturados para uso ágil em dispositivos móveis (smartphones), tanto para **Seu Raimundo** na cozinha quanto para os **clientes** que fazem pedidos.
 
 ---
 

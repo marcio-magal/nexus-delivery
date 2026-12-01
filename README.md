@@ -1,6 +1,6 @@
-# iFoome Delivery
+# Nexus Delivery
 
-**iFoome Delivery** é uma aplicação web responsiva voltada para pequenos restaurantes, marmitarias e estabelecimentos de alimentação que atualmente recebem pedidos principalmente pelo WhatsApp, sem possuir um cardápio digital ou um sistema organizado para administrar suas vendas.
+**Nexus Delivery** é uma aplicação web responsiva voltada para pequenos restaurantes, marmitarias e estabelecimentos de alimentação que atualmente recebem pedidos principalmente pelo WhatsApp, sem possuir um cardápio digital ou um sistema organizado para administrar suas vendas.
 
 Este projeto faz parte de um desafio prático promovido pela **Kodie Academy** para o desenvolvimento de um MVP funcional com auxílio de inteligência artificial, conduzido de forma colaborativa e sequencial entre diferentes papéis de tecnologia (Product Owner, UX/UI Designer, AI Builder, Tech Lead e QA/Privacidade).
 
@@ -16,7 +16,7 @@ Pequenos restaurantes enfrentam dificuldades diárias para organizar pedidos rec
 - Dificuldade para calcular com precisão a quantidade de pedidos e o total vendido no dia.
 - Forte dependência de anotações manuais em papel ou blocos de notas.
 
-O **iFoome Delivery** simplifica essa rotina ao oferecer uma ferramenta digital acessível, intuitiva e focada no essencial.
+O **Nexus Delivery** simplifica essa rotina ao oferecer uma ferramenta digital acessível, intuitiva e focada no essencial.
 
 ---
 
@@ -82,7 +82,7 @@ O MVP prioriza simplicidade, usabilidade no celular e confiabilidade nas operaç
 
 ## 6. Funcionalidade opcional de Inteligência Artificial
 
-De forma complementar e não bloqueante para o funcionamento central do sistema, o iFoome Delivery poderá oferecer um **assistente de IA para criação de descrições comerciais de pratos**:
+De forma complementar e não bloqueante para o funcionamento central do sistema, o Nexus Delivery poderá oferecer um **assistente de IA para criação de descrições comerciais de pratos**:
 
 - O proprietário informa apenas o **nome do prato** e os **ingredientes principais**.
 - A IA sugere uma descrição atrativa e comercial em português brasileiro.
@@ -160,7 +160,7 @@ Todos os documentos de produto, qualidade, segurança, privacidade e histórico 
 ## 11. Identidade Visual e UX/UI (Etapa 2 — UX/UI Designer)
 
 ### Identidade de Marca e Paleta
-- **Marca:** **iFoome Delivery** com símbolo próprio (*cloche* estilizado) e destaque tipográfico para **iFoome**.
+- **Marca:** **Nexus Delivery** com símbolo próprio (*cloche* estilizado) e destaque tipográfico para **Nexus**.
 - **Paleta oficial:**
   - Laranja Energia: `#F47B35` (ações de adição, destaques positivos e ícones de apoio)
   - Vermelho Apetite: `#D94B3D` (botões primários de conversão, marca e alertas ativos)
@@ -267,5 +267,5 @@ Para o funcionamento completo em ambiente de produção:
 
 ---
 
-*Este documento serve como referência central de contexto para todas as etapas do desenvolvimento do **iFoome Delivery** e reflete o estado consolidado do MVP após as etapas de QA, Privacidade, PWA e Prompt Log ([`doc/Prompt-Log.md`](./doc/Prompt-Log.md)).*
+*Este documento serve como referência central de contexto para todas as etapas do desenvolvimento do **Nexus Delivery** e reflete o estado consolidado do MVP após as etapas de QA, Privacidade, PWA e Prompt Log ([`doc/Prompt-Log.md`](./doc/Prompt-Log.md)).*
 

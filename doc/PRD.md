@@ -1,10 +1,10 @@
-# PRD — Documento de Requisitos do Produto | iFoome Delivery
+# PRD — Documento de Requisitos do Produto | Nexus Delivery
 
 [← Voltar para o README.md](../README.md)
 
 ## 1. Visão Geral do Produto
 
-O **iFoome Delivery** é uma aplicação web responsiva (*mobile-first*) criada para pequenos restaurantes e marmitarias que hoje recebem pedidos pelo WhatsApp de forma desorganizada.
+O **Nexus Delivery** é uma aplicação web responsiva (*mobile-first*) criada para pequenos restaurantes e marmitarias que hoje recebem pedidos pelo WhatsApp de forma desorganizada.
 
 **Persona principal:** **Seu Raimundo**, dono de uma marmitaria que vende cerca de 60 marmitas por dia e opera sozinho na cozinha e nas entregas pelo celular.
 

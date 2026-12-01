@@ -1,8 +1,8 @@
-# Regras de Negócio | iFoome Delivery
+# Regras de Negócio | Nexus Delivery
 
 [← Voltar para o README.md](../README.md)
 
-Este documento define as regras operacionais do **iFoome Delivery**, pensadas para a rotina de uma pequena marmitaria operada pelo celular, garantindo previsibilidade, integridade financeira e simplicidade.
+Este documento define as regras operacionais do **Nexus Delivery**, pensadas para a rotina de uma pequena marmitaria operada pelo celular, garantindo previsibilidade, integridade financeira e simplicidade.
 
 ---
 
@@ -99,7 +99,7 @@ Caso o proprietário ainda não tenha personalizado o estabelecimento no primeir
 
 | Configuração | Valor Padrão Inicial | Editável pelo Proprietário? |
 | :--- | :--- | :--- |
-| Nome do estabelecimento | `"Marmitaria do Seu Raimundo"` (ou `"iFoome Marmitaria"`) | Sim |
+| Nome do estabelecimento | `"Marmitaria do Seu Raimundo"` (ou `"Nexus Marmitaria"`) | Sim |
 | Status da loja | `Aberta` | Sim (1 toque) |
 | Telefone / WhatsApp | Vazio ou número de contato configurado na loja | Sim |
 | Taxa de entrega fixa | `R$ 5,00` | Sim (aceita `R$ 0,00`) |

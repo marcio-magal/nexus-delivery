@@ -39,6 +39,36 @@ import { DishImage } from '../DishImage';
 import { PWAInstallButton } from '../PWAInstallButton';
 import { CheckoutView } from './CheckoutView';
 import { OrderConfirmationView } from './OrderConfirmationView';
+import rotisserieFachadaImg from '../../assets/images/rotisserie_fachada_1795989001552.jpg';
+import rotisserieCozinhaImg from '../../assets/images/rotisserie_cozinha_1795989000485.jpg';
+import rotisserieMarmitasImg from '../../assets/images/rotisserie_marmitas_1795989001163.jpg';
+
+const HERO_SLIDES: Array<
+  | { kind: 'default' }
+  | { kind: 'photo'; src: string; alt: string; caption: string }
+> = [
+  { kind: 'default' },
+  {
+    kind: 'photo',
+    src: rotisserieFachadaImg,
+    alt: 'Fachada acolhedora da Marmitaria e Rotisserie do Seu Raimundo',
+    caption: 'Nossa rotisserie · Atendimento diário',
+  },
+  {
+    kind: 'photo',
+    src: rotisserieCozinhaImg,
+    alt: 'Preparo artesanal das refeições na cozinha da marmitaria',
+    caption: 'Preparo artesanal feito na hora',
+  },
+  {
+    kind: 'photo',
+    src: rotisserieMarmitasImg,
+    alt: 'Marmitas caseiras fresquinhas prontas para entrega e retirada',
+    caption: 'Marmitas fresquinhas todos os dias',
+  },
+];
+
+const HERO_ROTATION_MS = 4500;
 
 interface PublicMenuPageProps {
   products: Product[];
@@ -98,6 +128,8 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
   const [dishObs, setDishObs] = useState('');
   const [confirmedOrder, setConfirmedOrder] = useState<Order | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [heroSlideIndex, setHeroSlideIndex] = useState(0);
+  const [isHeroPaused, setIsHeroPaused] = useState(false);
   const toastTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -107,6 +139,24 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
       }
     };
   }, []);
+
+  useEffect(() => {
+    if (view !== 'menu' || isHeroPaused) return;
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      setHeroSlideIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, HERO_ROTATION_MS);
+
+    return () => {
+      window.clearInterval(timer);
+    };
+  }, [view, isHeroPaused]);
 
   useEffect(() => {
     if (!cartOpen && !selectedDish) return;
@@ -388,79 +438,128 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
 
       {view === 'menu' && (
         <div className="flex-1 pb-24 md:pb-8 flex flex-col">
-          {/* Banner Hero Promocional */}
+          {/* Banner Hero Promocional com alternância automática de fotos da rotisserie */}
           <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-2 w-full">
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-purple-900/80 via-slate-900 to-orange-950/80 border border-slate-800 p-6 sm:p-8 lg:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
-              <div className="z-10 max-w-xl text-center md:text-left">
-                <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-3">
-                  <span
-                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${
-                      store.isOpen
-                        ? 'bg-orange-500/20 text-orange-300 border-orange-500/30'
-                        : 'bg-red-500/20 text-red-300 border-red-500/30'
-                    }`}
-                  >
-                    {store.isOpen ? (
-                      <Flame className="w-3.5 h-3.5" aria-hidden="true" />
-                    ) : (
-                      <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-                    )}
-                    <span>
-                      {store.isOpen
-                        ? `Aberto agora · ${store.openingHours}`
-                        : `Fechado no momento · ${store.openingHours}`}
-                    </span>
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-800/70 text-slate-300 border border-slate-700/70">
-                    <Store className="w-3.5 h-3.5 text-orange-400" aria-hidden="true" />
-                    <span>{store.name}</span>
-                  </span>
-                </div>
+            {(() => {
+              const currentSlide = HERO_SLIDES[heroSlideIndex] ?? HERO_SLIDES[0];
+              const isPhotoSlide = currentSlide.kind === 'photo';
 
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight sm:leading-[1.111] lg:leading-none text-white mb-2">
-                  Comida rápida, fresca e{' '}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-300">
-                    surpreendente
-                  </span>
-                  .
-                </h1>
-
-                <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  {store.subtitle}
-                </p>
-
-                <div className="mt-4 flex flex-wrap items-center justify-center md:justify-start gap-2.5">
-                  <PWAInstallButton variant="hero" appName={store.name} />
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4 z-10 shrink-0">
-                <div className="text-center p-3 sm:p-4 rounded-2xl bg-slate-800/60 backdrop-blur border border-slate-700/60">
-                  <div className="text-orange-400 font-bold text-lg sm:text-xl">~25 min</div>
-                  <div className="text-slate-400 text-xs">Tempo médio</div>
-                </div>
+              return (
                 <div
-                  className="text-center p-3.5 sm:p-4 rounded-2xl bg-slate-800/60 backdrop-blur border border-slate-700/60 min-w-[116px]"
-                  aria-label="Avaliação ilustrativa 4.9 estrelas"
+                  onMouseEnter={() => setIsHeroPaused(true)}
+                  onMouseLeave={() => setIsHeroPaused(false)}
+                  onFocusCapture={() => setIsHeroPaused(true)}
+                  onBlurCapture={() => setIsHeroPaused(false)}
+                  className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-purple-900/80 via-slate-900 to-orange-950/80 border border-slate-800 p-6 sm:p-8 lg:p-10 min-h-[268px] sm:min-h-[280px] flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl"
                 >
-                  <div className="text-amber-400 font-bold text-lg sm:text-xl tabular-nums flex items-center justify-center gap-1">
-                    <span>4.9</span>
-                    <Star className="w-4 h-4 fill-amber-400 text-amber-400" aria-hidden="true" />
-                  </div>
-                  <div className="text-slate-400 text-xs">Qualidade Nexus</div>
-                </div>
-              </div>
+                  {/* Camada de fotos em crossfade (visível após o banner inicial) */}
+                  {HERO_SLIDES.map((slide, idx) =>
+                    slide.kind === 'photo' ? (
+                      <div
+                        key={slide.caption}
+                        aria-hidden={heroSlideIndex !== idx}
+                        className={`absolute inset-0 transition-opacity duration-700 ease-in-out pointer-events-none ${
+                          heroSlideIndex === idx ? 'opacity-100' : 'opacity-0'
+                        }`}
+                      >
+                        <img
+                          src={slide.src}
+                          alt={slide.alt}
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover object-center"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/92 via-slate-950/65 to-slate-950/20" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-slate-950/30" />
+                      </div>
+                    ) : null
+                  )}
 
-              {/* Background Ambient Glow */}
-              <div
-                className="absolute -right-16 -top-16 w-80 h-80 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"
-                aria-hidden="true"
-              />
-              <div
-                className="absolute -left-16 -bottom-16 w-80 h-80 bg-purple-500/15 rounded-full blur-3xl pointer-events-none"
-                aria-hidden="true"
-              />
-            </div>
+                  <div className="relative z-10 max-w-xl text-center md:text-left">
+                    <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-3">
+                      <span
+                        className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border backdrop-blur-sm ${
+                          store.isOpen
+                            ? 'bg-orange-500/20 text-orange-300 border-orange-500/30'
+                            : 'bg-red-500/20 text-red-300 border-red-500/30'
+                        }`}
+                      >
+                        {store.isOpen ? (
+                          <Flame className="w-3.5 h-3.5" aria-hidden="true" />
+                        ) : (
+                          <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+                        )}
+                        <span>
+                          {store.isOpen
+                            ? `Aberto agora · ${store.openingHours}`
+                            : `Fechado no momento · ${store.openingHours}`}
+                        </span>
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-slate-800/75 backdrop-blur-sm text-slate-200 border border-slate-700/70">
+                        <Store className="w-3.5 h-3.5 text-orange-400" aria-hidden="true" />
+                        <span>{store.name}</span>
+                      </span>
+                    </div>
+
+                    <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight sm:leading-[1.111] lg:leading-none text-white mb-2 drop-shadow-sm">
+                      Comida rápida, fresca e{' '}
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-300">
+                        surpreendente
+                      </span>
+                      .
+                    </h1>
+
+                    <p className="text-slate-200 text-sm sm:text-base leading-relaxed drop-shadow-sm">
+                      {store.subtitle}
+                    </p>
+
+                    <div className="mt-4 flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+                      <PWAInstallButton variant="hero" appName={store.name} />
+                    </div>
+                  </div>
+
+                  {/* Direita: cartões de tempo/avaliação no banner inicial; legenda sutil nas fotos */}
+                  <div className="relative z-10 shrink-0 flex items-center justify-center md:justify-end self-stretch md:self-end">
+                    {!isPhotoSlide ? (
+                      <div className="flex items-center gap-4">
+                        <div className="text-center p-3 sm:p-4 rounded-2xl bg-slate-800/60 backdrop-blur border border-slate-700/60">
+                          <div className="text-orange-400 font-bold text-lg sm:text-xl">~25 min</div>
+                          <div className="text-slate-400 text-xs">Tempo médio</div>
+                        </div>
+                        <div
+                          className="text-center p-3.5 sm:p-4 rounded-2xl bg-slate-800/60 backdrop-blur border border-slate-700/60 min-w-[116px]"
+                          aria-label="Avaliação ilustrativa 4.9 estrelas"
+                        >
+                          <div className="text-amber-400 font-bold text-lg sm:text-xl tabular-nums flex items-center justify-center gap-1">
+                            <span>4.9</span>
+                            <Star className="w-4 h-4 fill-amber-400 text-amber-400" aria-hidden="true" />
+                          </div>
+                          <div className="text-slate-400 text-xs">Qualidade Nexus</div>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-950/70 backdrop-blur-md border border-white/10 text-xs font-medium text-slate-100 shadow-lg">
+                        <Store className="w-3.5 h-3.5 text-orange-400 shrink-0" aria-hidden="true" />
+                        <span>{currentSlide.caption}</span>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Background Ambient Glow (banner inicial) */}
+                  <div
+                    className={`absolute -right-16 -top-16 w-80 h-80 bg-orange-500/10 rounded-full blur-3xl pointer-events-none transition-opacity duration-700 ${
+                      isPhotoSlide ? 'opacity-0' : 'opacity-100'
+                    }`}
+                    aria-hidden="true"
+                  />
+                  <div
+                    className={`absolute -left-16 -bottom-16 w-80 h-80 bg-purple-500/15 rounded-full blur-3xl pointer-events-none transition-opacity duration-700 ${
+                      isPhotoSlide ? 'opacity-0' : 'opacity-100'
+                    }`}
+                    aria-hidden="true"
+                  />
+                </div>
+              );
+            })()}
           </section>
 
           {/* Aviso de Loja Fechada (RN-02) */}
