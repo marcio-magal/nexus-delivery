@@ -4,7 +4,6 @@ import {
   ChefHat,
   ClipboardList,
   Clock,
-  Info,
   Receipt,
   Truck,
   UtensilsCrossed,
@@ -46,16 +45,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* Indicação de sincronização em nuvem */}
-      <div className="flex items-start sm:items-center justify-between gap-3 px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-xs sm:text-sm text-slate-300">
-        <div className="flex items-start sm:items-center gap-2.5">
-          <Info className="w-4 h-4 text-orange-400 shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
-          <span>
-            <strong className="text-white">Sincronização Firebase ativa:</strong> cardápio, pedidos e configurações são salvos no Firestore e atualizados em tempo real entre dispositivos.
-          </span>
-        </div>
-      </div>
-
       {/* Cabeçalho contextual */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>

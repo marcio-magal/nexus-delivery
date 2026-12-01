@@ -1,7 +1,5 @@
 # Fluxos do Usuário | Nexus Delivery
 
-[← Voltar para o README.md](../README.md)
-
 Este documento descreve os dois fluxos principais do **Nexus Delivery**, estruturados para uso ágil em dispositivos móveis (smartphones), tanto para **Seu Raimundo** na cozinha quanto para os **clientes** que fazem pedidos.
 
 ---
@@ -106,7 +104,3 @@ Este documento descreve os dois fluxos principais do **Nexus Delivery**, estrutu
 | **Campo obrigatório ausente** | Campos inválidos são destacados com mensagem clara em português brasileiro (ex.: *"Informe o número do endereço"*). |
 | **Troco menor que o total** | Sistema alerta que o valor para troco deve ser maior ou igual ao total do pedido. |
 | **Toque acidental em Cancelar / Excluir (Admin)** | Sistema solicita confirmação simples antes de cancelar um pedido ou excluir um prato. |
-
----
-
-[← Voltar para o README.md](../README.md)

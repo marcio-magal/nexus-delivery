@@ -35,7 +35,7 @@ export const DishImage: React.FC<DishImageProps> = ({ src, alt, className = '' }
     <img
       src={resolvedSrc}
       alt={alt}
-      loading="lazy"
+      loading="eager"
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={`w-full aspect-[16/10] object-cover bg-slate-800 ${className}`}

@@ -1,7 +1,5 @@
 # Security Summary
 
-[← Voltar para o README.md](../README.md)
-
 **Reviewed Files**: 22
 **Issues Resolved**: 5
 
@@ -90,7 +88,3 @@ Lowered Express JSON body limit to `16kb` and added strict string length guards 
 
 #### Conclusion
 **Fix Verified** — Verified live against `http://localhost:3000/api/ai/describe-dish`, returning `HTTP 400` with a localized validation message.
-
----
-
-[← Voltar para o README.md](../README.md)

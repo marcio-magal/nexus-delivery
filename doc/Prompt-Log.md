@@ -1,11 +1,7 @@
 # Prompt Log — Nexus Delivery
 
-[← Voltar para o README.md](../README.md)
-
 Este documento registra o histórico estruturado dos principais prompts executados durante o desenvolvimento do MVP **Nexus Delivery** para o desafio da **Kodie Academy**, desde a contextualização inicial até a conversão em PWA, correções finais e consolidação da documentação.
 
-> **Observação para a equipe:** Os campos de **Responsável** estão preenchidos com um marcador genérico (`[Nome do Responsável — editar manualmente]`) para que cada integrante da equipe insira seu nome antes da entrega final.
->
 > **Critério de curadoria:** Foram registrados todos os prompts estruturais do desafio (`PROMPT 0` a `PROMPT 7`) e os prompts complementares da conversa que resultaram em melhorias funcionais, de usabilidade ou correções técnicas relevantes no sistema. Perguntas pontuais de esclarecimento sem impacto direto no código ou nos entregáveis (como dúvidas sobre hospedagem estática no GitHub Pages vs. Vercel/localhost e exportação da pasta `.github`) foram desconsideradas para manter o registro objetivo.
 
 ---
@@ -14,23 +10,24 @@ Este documento registra o histórico estruturado dos principais prompts executad
 
 | Ordem | Identificação | Categoria | Responsável |
 | :--- | :--- | :--- | :--- |
-| 1 | **PROMPT 0** — Contextualização do Projeto | Estrutural | `Mácio Magalhães` |
-| 2 | **PROMPT 1** — Product Owner | Estrutural | `[Nome do Responsável — editar manualmente]` *(Product Owner)* |
-| 3 | **PROMPT 2** — UX/UI Designer | Estrutural | `[Nome do Responsável — editar manualmente]` *(UX/UI Designer)* |
-| 4 | **PROMPT 3** — AI Builder | Estrutural | `[Nome do Responsável — editar manualmente]` *(AI Builder)* |
-| 5 | **PROMPT 4** — Tech Lead | Estrutural | `[Nome do Responsável — editar manualmente]` *(Tech Lead)* |
-| 6 | **Prompt Complementar 4.1** — Som nas Notificações | Melhoria de Usabilidade | `[Nome do Responsável — editar manualmente]` |
-| 7 | **PROMPT 5** — QA e Privacidade | Estrutural | `[Nome do Responsável — editar manualmente]` *(QA e Privacidade)* |
-| 8 | **PROMPT 6** — Conversão em PWA e Botão de Instalação | Evolução de Produto | `[Nome do Responsável — editar manualmente]` |
-| 9 | **Prompt Complementar 6.1** — Correção de WebSocket (Vite/Dev) | Correção Técnica | `[Nome do Responsável — editar manualmente]` |
-| 10 | **PROMPT 7** — Criação do Prompt Log e Linkagem dos Docs | Documentação Final | `[Nome do Responsável — editar manualmente]` |
+| 1 | **PROMPT 0** — Contextualização do Projeto | Estrutural | `[Mácio Magalhães]` |
+| 2 | **PROMPT 1** — Product Owner | Estrutural | `[Larissa Vitoria Da Silva]` *(Product Owner)* |
+| 3 | **PROMPT 2** — UX/UI Designer | Estrutural | `[Tatiane Messias]` *(UX/UI Designer)* |
+| 4 | **Prompt Complementar 2.1** — Reestruturação Visual com Base em Arquivo HTML | Evolução de UX/UI | `[Tatiane Messias]` *(UX/UI Designer)* |
+| 5 | **PROMPT 3** — AI Builder | Estrutural | `[Renato Costa de Oliveira]` *(AI Builder)* |
+| 6 | **PROMPT 4** — Tech Lead | Estrutural | `[Mácio Magalhães]` *(Tech Lead)* |
+| 7 | **Prompt Complementar 4.1** — Som nas Notificações | Melhoria de Usabilidade | `[Mácio Magalhães]` |
+| 8 | **PROMPT 5** — QA e Privacidade | Estrutural | `[Larissa Vitoria Da Silva]` *(QA e Privacidade)* |
+| 9 | **PROMPT 6** — Conversão em PWA e Botão de Instalação | Evolução de Produto | `[Renato Costa de Oliveira]` |
+| 10 | **Prompt Complementar 6.1** — Correção de WebSocket (Vite/Dev) | Correção Técnica | `[Mácio Magalhães]` |
+| 11 | **PROMPT 7** — Criação do Prompt Log e Linkagem dos Docs | Documentação Final | `[Mácio Magalhães]` |
 
 ---
 
 ## 1. PROMPT 0 — Contextualização do Projeto Nexus Delivery
 
 - **Categoria:** Prompt Estrutural (Alinhamento Inicial)
-- **Responsável:** `[Nome do Responsável — editar manualmente]`
+- **Responsável:** `[Mácio Magalhães]`
 - **Resumo do objetivo e entregas:** Apresentação do problema de pequenas marmitarias, definição da persona principal (**Seu Raimundo**), delimitação do escopo do MVP e criação inicial do [`README.md`](../README.md) como referência central de contexto.
 
 ```text
@@ -136,7 +133,7 @@ Finalize esta etapa e aguarde o próximo prompt.
 ## 2. PROMPT 1 — Product Owner | Nexus Delivery
 
 - **Categoria:** Prompt Estrutural (Etapa 1 — Produto)
-- **Responsável:** `[Nome do Responsável — editar manualmente]` *(Product Owner)*
+- **Responsável:** `[Larissa Vitoria Da Silva]` *(Product Owner)*
 - **Resumo do objetivo e entregas:** Especificação funcional, priorização do MVP e definição das regras de negócio e jornadas do usuário nos arquivos [`PRD.md`](./PRD.md), [`Regras-de-Negocio.md`](./Regras-de-Negocio.md) e [`Fluxos-do-Usuario.md`](./Fluxos-do-Usuario.md), além da atualização do [`README.md`](../README.md).
 
 ```text
@@ -232,7 +229,7 @@ Ao concluir, apresente um resumo dos requisitos definidos e aguarde o próximo p
 ## 3. PROMPT 2 — UX/UI Designer | Nexus Delivery
 
 - **Categoria:** Prompt Estrutural (Etapa 2 — Design e Interface)
-- **Responsável:** `[Nome do Responsável — editar manualmente]` *(UX/UI Designer)*
+- **Responsável:** `[Tatiane Messias]` *(UX/UI Designer)*
 - **Resumo do objetivo e entregas:** Criação da identidade visual do Nexus Delivery (paleta `#F47B35`, `#D94B3D`, `#FFF8EF`, `#382B25`, tipografia legível e algarismos tabulares), prototipação navegável das áreas pública e administrativa e foco *mobile-first* acessível.
 
 ```text
@@ -336,10 +333,36 @@ Preserve o projeto para continuidade na próxima etapa.
 
 ---
 
-## 4. PROMPT 3 — AI Builder | Nexus Delivery
+## 4. Prompt Complementar 2.1 — Reestruturação Visual com Base em Arquivo HTML
+
+- **Categoria:** Prompt Complementar de UX/UI *(Segundo prompt de UX/UI Designer — texto sugerido/reconstituído com base na referência HTML utilizada)*
+- **Responsável:** `[Tatiane Messias]` *(UX/UI Designer)*
+- **Resumo do objetivo e entregas:** Reestruturação completa da interface pública e administrativa a partir do protótipo/referência em HTML fornecida pela equipe de design, adotando tema escuro moderno (`slate-950` / `slate-900` com destaques em laranja e âmbar), cabeçalho fixo com busca e sacola, banner hero promocional, filtros horizontais por categoria, grade responsiva de cartões com badges de avaliação e tempo de entrega, modal de detalhes do prato e painel administrativo alinhado à nova linguagem visual.
+
+```text
+Analise o arquivo HTML de referência em anexo e reestruture a interface do Nexus Delivery seguindo exatamente esse padrão visual, hierarquia de informações e experiência de uso.
+
+1. Direção visual e tema
+* Adote a estética moderna em tema escuro (fundo slate-950, cartões em slate-900 com bordas sutis e destaques em gradiente laranja/âmbar).
+* Mantenha a identidade da marca Nexus Delivery com logotipo e tipografia de alto contraste e leitura confortável tanto no celular quanto no desktop.
+
+2. Vitrine pública e fluxo do cliente
+* Reorganize o topo com cabeçalho fixo contendo marca, barra de busca (centralizada no desktop e compacta logo abaixo no mobile) e botão do carrinho com contador.
+* Estruture o banner hero com status de funcionamento da loja, nome do estabelecimento, título de impacto, subtítulo e cartões informativos de tempo médio e avaliação.
+* Aplique os filtros horizontais por categoria com ícones e a grade responsiva de pratos com cartões contendo foto, categoria, descrição resumida, preço "A partir de" e botão de adicionar.
+* Mantenha o modal de detalhes do prato, a sacola lateral e as telas de finalização e confirmação coerentes com o novo layout HTML.
+
+3. Painel administrativo e preservação funcional
+* Adapte as telas do painel administrativo (Visão Geral, Pedidos, Cardápio e Configurações) para o mesmo padrão visual do arquivo HTML, mantendo a navegação lateral no desktop e a barra inferior no celular.
+* Preserve todas as funcionalidades, validações, regras de negócio e dados demonstrativos já implementados na etapa anterior.
+```
+
+---
+
+## 5. PROMPT 3 — AI Builder | Nexus Delivery
 
 - **Categoria:** Prompt Estrutural (Etapa 3 — Implementação Funcional e IA)
-- **Responsável:** `[Nome do Responsável — editar manualmente]` *(AI Builder)*
+- **Responsável:** `[Renato Costa de Oliveira]` *(AI Builder)*
 - **Resumo do objetivo e entregas:** Implementação completa dos fluxos interativos de cardápio, carrinho, checkout, painel de pedidos, dashboard em tempo real, encaminhamento via WhatsApp e assistente de IA para geração de descrições comerciais no servidor (`POST /api/ai/describe-dish`) sem expor chave de API no cliente.
 
 ```text
@@ -464,10 +487,10 @@ OBS: Você não deve solicitar conexão com o Firebase ainda, apenas implemente 
 
 ---
 
-## 5. PROMPT 4 — Tech Lead | Nexus Delivery
+## 6. PROMPT 4 — Tech Lead | Nexus Delivery
 
 - **Categoria:** Prompt Estrutural (Etapa 4 — Persistência, Auth, Storage e Segurança)
-- **Responsável:** `[Nome do Responsável — editar manualmente]` *(Tech Lead)*
+- **Responsável:** `[Mácio Magalhães]` *(Tech Lead)*
 - **Resumo do objetivo e entregas:** Integração ao projeto Firebase existente (`i-foome-delivery`) com Cloud Firestore em tempo real, Firebase Storage para fotos dos pratos e logotipo, autenticação administrativa com troca de senha, regras de segurança (`firestore.rules` / `storage.rules`) e atualização da documentação técnica.
 
 ```text
@@ -582,10 +605,10 @@ Apresente um resumo das integrações realizadas, eventuais configurações pend
 
 ---
 
-## 6. Prompt Complementar 4.1 — Som nas Notificações
+## 7. Prompt Complementar 4.1 — Som nas Notificações
 
 - **Categoria:** Prompt Complementar de Usabilidade (Executado durante a conversa)
-- **Responsável:** `[Nome do Responsável — editar manualmente]`
+- **Responsável:** `[Mácio Magalhães]`
 - **Resumo do objetivo e entregas:** Adição de alerta sonoro via Web Audio API (`src/utils/notifications.ts`) combinado às notificações do navegador para novos pedidos no painel administrativo, com opção de ativar/silenciar no painel para apoiar Seu Raimundo durante o movimento da cozinha.
 
 ```text
@@ -594,10 +617,10 @@ Adicione som às notificações
 
 ---
 
-## 7. PROMPT 5 — QA e Privacidade
+## 8. PROMPT 5 — QA e Privacidade
 
 - **Categoria:** Prompt Estrutural (Etapa 5 — Qualidade, Segurança e LGPD)
-- **Responsável:** `[Nome do Responsável — editar manualmente]` *(QA e Privacidade)*
+- **Responsável:** `[Larissa Vitoria Da Silva]` *(QA e Privacidade)*
 - **Resumo do objetivo e entregas:** Auditoria ponta a ponta dos fluxos de cliente e proprietário, regras de negócio, segurança, privacidade e IA; correções de validação/sanitização/logs sem PII; criação de [`Testes.md`](./Testes.md), [`Privacidade.html`](../Privacidade.html) (com link no rodapé e checkout) e [`walkthrough.md`](./walkthrough.md), além da atualização do [`README.md`](../README.md).
 
 ```text
@@ -752,10 +775,10 @@ O objetivo desta última etapa é deixar o MVP pronto para demonstração e apre
 
 ---
 
-## 8. PROMPT 6 — Conversão em PWA e Botão de Instalação na Tela Inicial
+## 9. PROMPT 6 — Conversão em PWA e Botão de Instalação na Tela Inicial
 
 - **Categoria:** Prompt Estrutural (Etapa 6 — Experiência Instalável / PWA)
-- **Responsável:** `[Nome do Responsável — editar manualmente]`
+- **Responsável:** `[Renato Costa de Oliveira]`
 - **Resumo do objetivo e entregas:** Conversão da aplicação web em Progressive Web App (`vite-plugin-pwa`, Web App Manifest, Service Worker com Workbox, geração de ícones PNG/maskable `192x192`, `512x512` e `apple-touch-icon`, indicador de modo offline `OfflineIndicator`) e adição do botão **Instalar App** (`PWAInstallButton`) no cabeçalho e na seção inicial do cardápio público (com suporte nativo em Android/Desktop e guia passo a passo para Safari iOS).
 
 ```text
@@ -764,10 +787,10 @@ Então faça o seguinte: antes de criar esse prompt log, faça mais uma alteraç
 
 ---
 
-## 9. Prompt Complementar 6.1 — Correção da Conexão WebSocket no Ambiente de Desenvolvimento
+## 10. Prompt Complementar 6.1 — Correção da Conexão WebSocket no Ambiente de Desenvolvimento
 
 - **Categoria:** Prompt Complementar Técnico (Estabilização do Servidor Dev)
-- **Responsável:** `[Nome do Responsável — editar manualmente]`
+- **Responsável:** `[Mácio Magalhães]`
 - **Resumo do objetivo e entregas:** Diagnóstico e correção do erro `[vite] Error: WebSocket closed without opened` no `@vite/client` integrando explicitamente a opção `ws: { server: httpServer }` do Vite ao servidor HTTP principal na porta `3000` em `server.ts`, mantendo `hmr` desativado conforme configuração do ambiente e validando o handshake `101 Switching Protocols`.
 
 ```text
@@ -779,10 +802,10 @@ Error: WebSocket closed without opened.
 
 ---
 
-## 10. PROMPT 7 — Criação do Prompt Log e Navegação entre Documentos
+## 11. PROMPT 7 — Criação do Prompt Log e Navegação entre Documentos
 
 - **Categoria:** Prompt Estrutural (Etapa 7 — Documentação Final Kodie Academy)
-- **Responsável:** `[Nome do Responsável — editar manualmente]`
+- **Responsável:** `[Mácio Magalhães]`
 - **Resumo do objetivo e entregas:** Criação deste arquivo `Prompt-Log.md` consolidando todos os prompts principais (`PROMPT 0` a `PROMPT 7`) e os prompts complementares relevantes da conversa com identificadores genéricos de responsável, além da atualização do [`README.md`](../README.md) com links para toda a documentação e inclusão de links de retorno ao `README.md` nos demais documentos do projeto.
 
 ```text
@@ -837,7 +860,3 @@ Ao concluir, apresente um resumo informando:
 * Os marcadores genéricos de responsável utilizados para posterior edição manual.
 * Todos os arquivos que receberam links atualizados.
 ```
-
----
-
-[← Voltar para o README.md](../README.md)

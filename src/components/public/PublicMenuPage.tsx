@@ -34,6 +34,12 @@ import {
   StoreSettings,
 } from '../../types';
 import { formatCurrency } from '../../utils/format';
+import {
+  popNexusRouteIfActive,
+  pushNexusRoute,
+  replaceNexusRoute,
+  subscribeAppHistory,
+} from '../../utils/appHistory';
 import { BrandMark } from '../BrandMark';
 import { DishImage } from '../DishImage';
 import { PWAInstallButton } from '../PWAInstallButton';
@@ -72,6 +78,7 @@ const HERO_ROTATION_MS = 4500;
 
 interface PublicMenuPageProps {
   products: Product[];
+  isLoadingProducts?: boolean;
   store: StoreSettings;
   onSwitchToAdmin: () => void;
   onPlaceOrder: (orderData: {
@@ -114,6 +121,7 @@ function getVisualStarRating(productId: string): string {
 
 export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
   products,
+  isLoadingProducts = false,
   store,
   onSwitchToAdmin,
   onPlaceOrder,
@@ -129,8 +137,12 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
   const [confirmedOrder, setConfirmedOrder] = useState<Order | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [heroSlideIndex, setHeroSlideIndex] = useState(0);
-  const [isHeroPaused, setIsHeroPaused] = useState(false);
   const toastTimerRef = useRef<number | null>(null);
+  const cartLengthRef = useRef(0);
+  const confirmedOrderRef = useRef<Order | null>(confirmedOrder);
+  const selectedDishRef = useRef<Product | null>(selectedDish);
+  confirmedOrderRef.current = confirmedOrder;
+  selectedDishRef.current = selectedDish;
 
   useEffect(() => {
     return () => {
@@ -141,7 +153,58 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
   }, []);
 
   useEffect(() => {
-    if (view !== 'menu' || isHeroPaused) return;
+    return subscribeAppHistory((route) => {
+      if (route === 'cart') {
+        setSelectedDish(null);
+        setView('menu');
+        setCartOpen(true);
+        return;
+      }
+
+      if (route === 'checkout') {
+        if (cartLengthRef.current > 0) {
+          setSelectedDish(null);
+          setCartOpen(false);
+          setView('checkout');
+        } else {
+          replaceNexusRoute('menu');
+          setSelectedDish(null);
+          setCartOpen(false);
+          setView('menu');
+        }
+        return;
+      }
+
+      if (route === 'confirmation') {
+        if (confirmedOrderRef.current) {
+          setSelectedDish(null);
+          setCartOpen(false);
+          setView('confirmation');
+        } else {
+          replaceNexusRoute('menu');
+          setSelectedDish(null);
+          setCartOpen(false);
+          setView('menu');
+        }
+        return;
+      }
+
+      if (route === 'dish') {
+        if (!selectedDishRef.current) {
+          replaceNexusRoute('menu');
+        }
+        return;
+      }
+
+      setSelectedDish(null);
+      setCartOpen(false);
+      setConfirmedOrder(null);
+      setView('menu');
+    });
+  }, []);
+
+  useEffect(() => {
+    if (view !== 'menu') return;
     if (
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -156,7 +219,7 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
     return () => {
       window.clearInterval(timer);
     };
-  }, [view, isHeroPaused]);
+  }, [view]);
 
   useEffect(() => {
     if (!cartOpen && !selectedDish) return;
@@ -167,6 +230,7 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
       if (e.key === 'Escape') {
         setCartOpen(false);
         setSelectedDish(null);
+        popNexusRouteIfActive(['cart', 'dish']);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -218,6 +282,7 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
     });
 
   const totalCartItems = syncedCart.reduce((acc, item) => acc + item.quantity, 0);
+  cartLengthRef.current = syncedCart.length;
   const cartSubtotal = syncedCart.reduce(
     (acc, item) => acc + item.product.price * item.quantity,
     0
@@ -226,9 +291,33 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
   const estimatedTotalWithDelivery = cartSubtotal + store.deliveryFee;
 
   const openDishModal = (product: Product) => {
+    pushNexusRoute('dish');
     setSelectedDish(product);
     setDishQty(1);
     setDishObs('');
+  };
+
+  const closeDishModal = () => {
+    setSelectedDish(null);
+    popNexusRouteIfActive('dish');
+  };
+
+  const openCartDrawer = () => {
+    pushNexusRoute('cart');
+    setCartOpen(true);
+  };
+
+  const closeCartDrawer = () => {
+    setCartOpen(false);
+    popNexusRouteIfActive('cart');
+  };
+
+  const returnToMenu = () => {
+    setConfirmedOrder(null);
+    setCartOpen(false);
+    setSelectedDish(null);
+    setView('menu');
+    popNexusRouteIfActive(['checkout', 'confirmation', 'cart', 'dish']);
   };
 
   const addToCart = (product: Product, quantity: number, observation?: string) => {
@@ -306,6 +395,7 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
       })),
     });
     if (result.ok && result.order) {
+      replaceNexusRoute('confirmation');
       setConfirmedOrder(result.order);
       setCart([]);
       setView('confirmation');
@@ -317,11 +407,11 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
       {/* Header / Barra de Navegação Nexus */}
       <header className="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="max-w-7xl mx-auto px-3 max-[369px]:px-2 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 max-[369px]:gap-1.5 sm:gap-4">
           <button
             type="button"
-            onClick={() => setView('menu')}
-            className="text-left focus-visible:outline-2 focus-visible:outline-orange-500 rounded-xl min-w-0 shrink"
+            onClick={returnToMenu}
+            className="text-left focus-visible:outline-2 focus-visible:outline-orange-500 rounded-xl min-w-0 shrink overflow-hidden"
           >
             <BrandMark logoUrl={store.logoUrl} alt={store.name} />
           </button>
@@ -356,7 +446,7 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
           )}
 
           {/* Ações do Topo: Localização, Instalar App & Carrinho */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-2 max-[369px]:gap-1.5 sm:gap-3 shrink-0">
             <div className="hidden lg:flex items-center gap-2 bg-slate-800/60 px-3.5 py-2 rounded-xl border border-slate-700/50 text-xs text-slate-300">
               <MapPin className="w-3.5 h-3.5 text-orange-500 shrink-0" aria-hidden="true" />
               <span className="truncate max-w-[170px]">{store.address}</span>
@@ -366,13 +456,13 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
 
             <button
               type="button"
-              onClick={() => setCartOpen(true)}
+              onClick={openCartDrawer}
               aria-label={`Abrir carrinho com ${totalCartItems} itens`}
-              className="relative min-h-[40px] sm:min-h-[44px] bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-semibold px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl shadow-lg shadow-orange-500/25 flex items-center gap-2 sm:gap-2.5 active:scale-95 transition-all whitespace-nowrap shrink-0"
+              className="relative min-h-[40px] sm:min-h-[44px] bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-semibold px-3 max-[369px]:px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl shadow-lg shadow-orange-500/25 flex items-center gap-2 max-[369px]:gap-1.5 sm:gap-2.5 active:scale-95 transition-all whitespace-nowrap shrink-0"
             >
               <ShoppingBag className="w-4 h-4 shrink-0" aria-hidden="true" />
               <span className="hidden sm:inline text-sm">Carrinho</span>
-              <span className="bg-slate-950 text-orange-400 text-xs font-bold px-2 py-0.5 rounded-full border border-orange-500/30 tabular-nums">
+              <span className="bg-slate-950 text-orange-400 text-xs font-bold px-2 max-[369px]:px-1.5 py-0.5 rounded-full border border-orange-500/30 tabular-nums">
                 {totalCartItems}
               </span>
             </button>
@@ -416,7 +506,7 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
             cart={syncedCart}
             catalogProducts={products}
             store={store}
-            onBackToMenu={() => setView('menu')}
+            onBackToMenu={returnToMenu}
             onRemoveCartItem={removeCartItem}
             onSubmitOrder={handleCheckoutSubmit}
           />
@@ -428,10 +518,7 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
           <OrderConfirmationView
             order={confirmedOrder}
             store={store}
-            onBackToMenu={() => {
-              setConfirmedOrder(null);
-              setView('menu');
-            }}
+            onBackToMenu={returnToMenu}
           />
         </main>
       )}
@@ -445,13 +532,7 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
               const isPhotoSlide = currentSlide.kind === 'photo';
 
               return (
-                <div
-                  onMouseEnter={() => setIsHeroPaused(true)}
-                  onMouseLeave={() => setIsHeroPaused(false)}
-                  onFocusCapture={() => setIsHeroPaused(true)}
-                  onBlurCapture={() => setIsHeroPaused(false)}
-                  className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-purple-900/80 via-slate-900 to-orange-950/80 border border-slate-800 p-6 sm:p-8 lg:p-10 min-h-[268px] sm:min-h-[280px] flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl"
-                >
+                <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-purple-900/80 via-slate-900 to-orange-950/80 border border-slate-800 p-6 sm:p-8 lg:p-10 min-h-[268px] sm:min-h-[280px] flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
                   {/* Camada de fotos em crossfade (visível após o banner inicial) */}
                   {HERO_SLIDES.map((slide, idx) =>
                     slide.kind === 'photo' ? (
@@ -474,7 +555,7 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
                     ) : null
                   )}
 
-                  <div className="relative z-10 max-w-xl text-center md:text-left">
+                  <div className="relative z-10 w-full md:flex-1 max-w-xl text-center md:text-left">
                     <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-3">
                       <span
                         className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border backdrop-blur-sm ${
@@ -517,8 +598,8 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
                     </div>
                   </div>
 
-                  {/* Direita: cartões de tempo/avaliação no banner inicial; legenda sutil nas fotos */}
-                  <div className="relative z-10 shrink-0 flex items-center justify-center md:justify-end self-stretch md:self-end">
+                  {/* Direita: área fixa para manter quebra de texto e altura idênticas entre todos os slides */}
+                  <div className="relative z-10 shrink-0 w-full md:w-[272px] min-h-[84px] md:min-h-0 flex items-center justify-center md:justify-end md:self-end">
                     {!isPhotoSlide ? (
                       <div className="flex items-center gap-4">
                         <div className="text-center p-3 sm:p-4 rounded-2xl bg-slate-800/60 backdrop-blur border border-slate-700/60">
@@ -585,7 +666,9 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
                 <span>Categorias</span>
               </h2>
               <span className="text-xs text-slate-400 font-medium tabular-nums">
-                {visibleProducts.length} {visibleProducts.length === 1 ? 'prato encontrado' : 'pratos encontrados'}
+                {isLoadingProducts && availableProducts.length === 0
+                  ? 'Carregando cardápio...'
+                  : `${visibleProducts.length} ${visibleProducts.length === 1 ? 'prato encontrado' : 'pratos encontrados'}`}
               </span>
             </div>
 
@@ -620,7 +703,58 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
 
           {/* Grade de Cardápio / Pratos */}
           <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 w-full flex-1">
-            {visibleProducts.length === 0 ? (
+            {isLoadingProducts && availableProducts.length === 0 ? (
+              <div
+                aria-busy="true"
+                aria-label="Carregando pratos do cardápio"
+                className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+              >
+                {Array.from({ length: 8 }).map((_, idx) => (
+                  <div
+                    key={idx}
+                    className="bg-slate-900 border border-slate-800/80 rounded-2xl overflow-hidden flex flex-col justify-between"
+                  >
+                    <div>
+                      <div className="relative h-48 w-full overflow-hidden bg-slate-800 flex items-center justify-center motion-safe:animate-pulse">
+                        <UtensilsCrossed
+                          className="w-7 h-7 text-slate-600/70"
+                          aria-hidden="true"
+                        />
+                        <div
+                          className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-black/20"
+                          aria-hidden="true"
+                        />
+                        <div
+                          className="absolute top-3 right-3 h-6 w-12 rounded-lg bg-slate-900/80 border border-slate-700/50"
+                          aria-hidden="true"
+                        />
+                        <div
+                          className="absolute bottom-3 left-3 h-6 w-24 rounded-md bg-slate-950/80 border border-slate-700/50"
+                          aria-hidden="true"
+                        />
+                      </div>
+
+                      <div className="p-4 space-y-2 motion-safe:animate-pulse">
+                        <div className="h-3 w-20 rounded bg-slate-800" />
+                        <div className="h-4 w-3/4 rounded bg-slate-800" />
+                        <div className="space-y-1.5 pt-0.5">
+                          <div className="h-3 w-full rounded bg-slate-800/80" />
+                          <div className="h-3 w-5/6 rounded bg-slate-800/80" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 pt-3 flex items-center justify-between border-t border-slate-800/60 mt-auto motion-safe:animate-pulse">
+                      <div>
+                        <div className="h-2.5 w-14 rounded bg-slate-800 mb-1.5" />
+                        <div className="h-5 w-20 rounded bg-slate-800" />
+                      </div>
+                      <div className="h-10 w-24 rounded-xl bg-slate-800" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : visibleProducts.length === 0 ? (
               <div className="text-center py-20 px-4">
                 <div className="w-16 h-16 mx-auto rounded-full bg-slate-800 flex items-center justify-center text-slate-400 mb-4">
                   <UtensilsCrossed className="w-7 h-7" aria-hidden="true" />
@@ -743,43 +877,45 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
       )}
 
       {/* Rodapé Nexus com acesso discreto ao painel administrativo */}
-      <footer className="bg-slate-900 border-t border-slate-800 mt-auto py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-          <div className="flex items-center gap-2.5">
-            <div className="w-6 h-6 rounded-lg bg-orange-500/20 text-orange-400 flex items-center justify-center font-bold text-xs">
-              N
+      {view === 'menu' && (
+        <footer className="bg-slate-900 border-t border-slate-800 mt-auto py-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div className="flex items-center gap-2.5">
+              <div className="w-6 h-6 rounded-lg bg-orange-500/20 text-orange-400 flex items-center justify-center font-bold text-xs">
+                N
+              </div>
+              <span>
+                <strong className="font-semibold text-slate-200">Nexus Delivery</strong> ·{' '}
+                {store.name} · {store.openingHours}
+              </span>
             </div>
-            <span>
-              <strong className="font-semibold text-slate-200">Nexus Delivery</strong> ·{' '}
-              {store.name} · {store.openingHours}
-            </span>
+            <div className="flex flex-wrap items-center justify-center sm:justify-end gap-4">
+              <a
+                href={`${import.meta.env.BASE_URL}Privacidade.html`}
+                className="inline-flex items-center gap-1.5 text-slate-400 hover:text-orange-400 transition-colors py-1"
+              >
+                <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Política de Privacidade</span>
+              </a>
+              <button
+                type="button"
+                onClick={onSwitchToAdmin}
+                className="inline-flex items-center gap-1.5 text-slate-400 hover:text-orange-400 transition-colors py-1"
+              >
+                <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Área do estabelecimento</span>
+              </button>
+            </div>
           </div>
-          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-4">
-            <a
-              href={`${import.meta.env.BASE_URL}Privacidade.html`}
-              className="inline-flex items-center gap-1.5 text-slate-400 hover:text-orange-400 transition-colors py-1"
-            >
-              <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Política de Privacidade</span>
-            </a>
-            <button
-              type="button"
-              onClick={onSwitchToAdmin}
-              className="inline-flex items-center gap-1.5 text-slate-400 hover:text-orange-400 transition-colors py-1"
-            >
-              <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Área do estabelecimento</span>
-            </button>
-          </div>
-        </div>
-      </footer>
+        </footer>
+      )}
 
       {/* Barra inferior rápida do carrinho no celular */}
       {view === 'menu' && totalCartItems > 0 && !cartOpen && !selectedDish && (
         <div className="md:hidden fixed bottom-0 left-0 right-0 z-30 px-3 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-slate-950/95 backdrop-blur-md border-t border-slate-800">
           <button
             type="button"
-            onClick={() => setCartOpen(true)}
+            onClick={openCartDrawer}
             className="w-full min-h-[48px] px-3.5 sm:px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 text-white font-semibold text-sm flex items-center justify-between gap-2 shadow-lg shadow-orange-500/25 active:scale-[0.99] transition-transform"
           >
             <span className="inline-flex items-center gap-2 tabular-nums min-w-0">
@@ -824,7 +960,7 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
               />
               <button
                 type="button"
-                onClick={() => setSelectedDish(null)}
+                onClick={closeDishModal}
                 aria-label="Fechar detalhes do prato"
                 className="absolute top-3 right-3 min-w-[44px] min-h-[44px] rounded-full bg-slate-900/90 border border-slate-700 text-slate-200 shadow-lg flex items-center justify-center hover:bg-slate-800 hover:text-white"
               >
@@ -914,7 +1050,7 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
                   disabled={!store.isOpen}
                   onClick={() => {
                     addToCart(selectedDish, dishQty, dishObs);
-                    setSelectedDish(null);
+                    closeDishModal();
                   }}
                   className="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 text-white text-sm font-bold flex items-center justify-between gap-2 transition-all shadow-lg shadow-orange-500/20"
                 >
@@ -939,7 +1075,7 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
         >
           <div
             className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm cursor-pointer"
-            onClick={() => setCartOpen(false)}
+            onClick={closeCartDrawer}
           />
 
           <div className="relative w-full sm:max-w-md h-[100dvh] max-h-[100dvh] bg-slate-900 sm:border-l border-slate-800 shadow-2xl flex flex-col">
@@ -963,7 +1099,7 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
               </div>
               <button
                 type="button"
-                onClick={() => setCartOpen(false)}
+                onClick={closeCartDrawer}
                 aria-label="Fechar carrinho"
                 className="w-10 h-10 rounded-xl bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700 flex items-center justify-center transition-colors shrink-0"
               >
@@ -1095,6 +1231,7 @@ export const PublicMenuPage: React.FC<PublicMenuPageProps> = ({
                   syncedCart.length === 0 || !store.isOpen || hasUnavailableInCart
                 }
                 onClick={() => {
+                  replaceNexusRoute('checkout');
                   setCartOpen(false);
                   setView('checkout');
                 }}

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   AlertCircle,
-  ArrowLeft,
   Eye,
   EyeOff,
   KeyRound,
@@ -35,7 +34,6 @@ interface AdminLoginViewProps {
     error?: string;
   }>;
   onSwitchAccount: () => void;
-  onBackToMenu: () => void;
 }
 
 export const AdminLoginView: React.FC<AdminLoginViewProps> = ({
@@ -47,7 +45,6 @@ export const AdminLoginView: React.FC<AdminLoginViewProps> = ({
   onEmailPasswordSignIn,
   onVerifyPasscode,
   onSwitchAccount,
-  onBackToMenu,
 }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -136,16 +133,7 @@ export const AdminLoginView: React.FC<AdminLoginViewProps> = ({
         aria-hidden="true"
       />
 
-      <div className="max-w-md w-full mx-auto space-y-5 relative z-10">
-        <button
-          type="button"
-          onClick={onBackToMenu}
-          className="min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-900 hover:bg-slate-800 text-sm font-semibold text-slate-200 inline-flex items-center gap-2 transition-colors"
-        >
-          <ArrowLeft className="w-4 h-4 text-orange-400" aria-hidden="true" />
-          <span>Voltar ao cardápio</span>
-        </button>
-
+      <div className="max-w-md w-full mx-auto my-auto relative z-10">
         <div className="bg-slate-900 rounded-3xl border border-slate-800 p-6 sm:p-8 shadow-2xl space-y-5">
           <div className="space-y-2">
             <BrandMark logoUrl={logoUrl} alt={storeName} />

@@ -1,6 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Download, Share, Smartphone, X } from 'lucide-react';
+import { Download, Monitor, Share, Smartphone, X } from 'lucide-react';
 import { usePWAInstall } from '../hooks/usePWAInstall';
+import {
+  popNexusRouteIfActive,
+  pushNexusRoute,
+  subscribeAppHistory,
+} from '../utils/appHistory';
 
 interface PWAInstallButtonProps {
   variant?: 'hero' | 'header';
@@ -14,15 +19,28 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [guideOpen, setGuideOpen] = useState(false);
 
+  const closeGuide = () => {
+    setGuideOpen(false);
+    popNexusRouteIfActive('pwa-guide');
+  };
+
   useEffect(() => {
     if (!guideOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setGuideOpen(false);
+        closeGuide();
       }
     };
+    const unsubscribeHistory = subscribeAppHistory((route) => {
+      if (route !== 'pwa-guide') {
+        setGuideOpen(false);
+      }
+    });
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      unsubscribeHistory();
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [guideOpen]);
 
   // Se o app já estiver rodando instalado (standalone), oculta o botão
@@ -36,6 +54,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
       if (!accepted) return;
       return;
     }
+    pushNexusRoute('pwa-guide');
     setGuideOpen(true);
   };
 
@@ -46,10 +65,11 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
           type="button"
           onClick={() => void handleClick()}
           aria-label={`Instalar aplicativo ${appName}`}
-          className="hidden sm:inline-flex min-h-[40px] sm:min-h-[44px] items-center gap-2 px-3 sm:px-3.5 py-2 rounded-xl border border-orange-500/40 bg-orange-500/15 hover:bg-orange-500/25 text-orange-200 hover:text-white text-xs sm:text-sm font-semibold transition-all whitespace-nowrap shrink-0 active:scale-95"
+          className="inline-flex min-h-[40px] sm:min-h-[44px] items-center gap-1.5 sm:gap-2 px-2.5 max-[369px]:px-2 max-[369px]:gap-1 sm:px-3.5 py-2 rounded-xl border border-orange-500/40 bg-orange-500/15 hover:bg-orange-500/25 text-orange-200 hover:text-white text-xs sm:text-sm font-semibold transition-all whitespace-nowrap shrink-0 active:scale-95"
         >
-          <Download className="w-4 h-4 text-orange-400 shrink-0" aria-hidden="true" />
-          <span>Instalar App</span>
+          <Download className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-orange-400 shrink-0" aria-hidden="true" />
+          <span className="sm:hidden">Instalar</span>
+          <span className="hidden sm:inline">Instalar App</span>
         </button>
       ) : (
         <button
@@ -57,8 +77,10 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
           onClick={() => void handleClick()}
           className="inline-flex min-h-[44px] items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-orange-500/45 bg-orange-500/15 hover:bg-orange-500/25 text-orange-200 hover:text-white text-xs sm:text-sm font-semibold transition-all shadow-md shadow-orange-500/10 active:scale-95 whitespace-nowrap"
         >
-          <Smartphone className="w-4 h-4 text-orange-400 shrink-0" aria-hidden="true" />
-          <span>Instalar App no Celular</span>
+          <Smartphone className="w-4 h-4 text-orange-400 shrink-0 md:hidden" aria-hidden="true" />
+          <Monitor className="hidden md:block w-4 h-4 text-orange-400 shrink-0" aria-hidden="true" />
+          <span className="md:hidden">Instalar App no Celular</span>
+          <span className="hidden md:inline">Instalar App no Computador</span>
         </button>
       )}
 
@@ -94,7 +116,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
 
               <button
                 type="button"
-                onClick={() => setGuideOpen(false)}
+                onClick={closeGuide}
                 aria-label="Fechar instruções de instalação"
                 className="min-w-[44px] min-h-[44px] -mr-2 -mt-2 rounded-xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
               >
@@ -137,7 +159,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
 
             <button
               type="button"
-              onClick={() => setGuideOpen(false)}
+              onClick={closeGuide}
               className="w-full min-h-[44px] px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white text-sm font-semibold transition-all"
             >
               Entendi

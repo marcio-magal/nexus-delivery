@@ -144,7 +144,7 @@ Todos os documentos de produto, qualidade, segurança, privacidade e histórico 
 - [`doc/Regras-de-Negocio.md`](./doc/Regras-de-Negocio.md) — Regras de disponibilidade, loja aberta/fechada, taxa de entrega vs. retirada, validações de pedido, ciclo de status e cálculo de vendas.
 - [`doc/Fluxos-do-Usuario.md`](./doc/Fluxos-do-Usuario.md) — Jornadas passo a passo do proprietário (Seu Raimundo) e do cliente, além dos fluxos de exceção.
 - [`doc/Testes.md`](./doc/Testes.md) — Relatório de QA e Privacidade da Etapa 5 com cenários testados, problemas corrigidos e limitações documentadas.
-- [`Privacidade.html`](./Privacidade.html) — Página pública de Política de Privacidade e Proteção de Dados acessível pelo rodapé do cardápio e pela tela de finalização.
+- [`doc/Privacidade.md`](./doc/Privacidade.md) — Política de Privacidade e Proteção de Dados *(também publicada na web em `Privacidade.html`, acessível pelo rodapé do cardápio e pela tela de finalização)*.
 - [`doc/Prompt-Log.md`](./doc/Prompt-Log.md) — Registro cronológico dos prompts principais (`PROMPT 0` a `PROMPT 7`) e complementares utilizados no desenvolvimento, com responsáveis editáveis.
 - [`doc/security_spec.md`](./doc/security_spec.md) — Especificação das invariantes de segurança e cenários adversariais cobertos pelas regras do Firestore.
 - [`doc/walkthrough.md`](./doc/walkthrough.md) — Resumo técnico de auditoria e verificação das correções de segurança aplicadas na etapa de QA.
@@ -191,12 +191,16 @@ Todos os documentos de produto, qualidade, segurança, privacidade e histórico 
 
 ---
 
-## 13. Publicação Automática (GitHub Pages)
+## 13. Publicação em Produção (Vercel e GitHub Pages)
 
-O projeto está configurado para publicação contínua no **GitHub Pages** via GitHub Actions (`.github/workflows/deploy.yml`) a partir da branch `main` (e acionamento manual via `workflow_dispatch`):
+### Vercel (com Assistente de IA ativo via Serverless Functions)
+O projeto inclui `vercel.json` e funções serverless nativas em `api/` (`api/health.ts` e `api/ai/describe-dish.ts`):
+- **Frontend e PWA:** build automático com `npm run build` (`dist/`) servindo a vitrine, `/Privacidade.html` e arquivos PWA.
+- **Assistente de IA:** configure a variável de ambiente `GEMINI_API_KEY` em **Project Settings → Environment Variables** na Vercel para habilitar o botão de geração de descrições no painel administrativo com a chave protegida no servidor.
+- **Firebase:** adicione o domínio gerado pela Vercel (ex.: `seu-projeto.vercel.app`) em **Authentication → Settings → Authorized domains** no Console do Firebase.
 
-- **Frontend estático (`Vite`):** o workflow executa `npm run lint` e `npm run build` utilizando `VITE_BASE_PATH` configurado automaticamente pelo `actions/configure-pages`, emitindo `dist/index.html` e `dist/Privacidade.html` (e copiando `dist/index.html` para `dist/404.html` como fallback de SPA).
-- **Firebase:** mantenha o domínio publicado do GitHub Pages adicionado em **Authentication → Settings → Authorized domains** no Console do Firebase para que o login com Google funcione em produção.
+### GitHub Pages (hospedagem estática)
+O projeto também mantém o workflow do GitHub Actions (`.github/workflows/deploy.yml`) para publicação estática no **GitHub Pages** (`dist/index.html`, `dist/Privacidade.html` e fallback `dist/404.html`). Como o GitHub Pages não executa backend Node.js, o restante da plataforma funciona normalmente e o botão de IA orienta o preenchimento manual.
 
 ---
 
@@ -230,7 +234,7 @@ A aplicação está conectada ao projeto Firebase **`i-foome-delivery`** (config
   - Validam esquema completo dos documentos, tamanhos máximos de campos, tipos, timestamps do servidor (`request.time`), limites de consulta (`<= 200`), transições válidas de status dos pedidos, bloqueio de leitura pública de pedidos e bloqueio de exclusões indevidas.
   - Nenhum segredo privado ou credencial administrativa é armazenado em código público ou na documentação.
 - **Privacidade e QA (Etapa 5):**
-  - Página dedicada [`Privacidade.html`](./Privacidade.html) com link no rodapé e resumo claro na tela de finalização de pedido.
+  - Política de Privacidade em [`doc/Privacidade.md`](./doc/Privacidade.md) e página pública `Privacidade.html` com link no rodapé e resumo claro na tela de finalização de pedido.
   - Relatório completo de testes, validações e limitações documentadas em [`doc/Testes.md`](./doc/Testes.md).
 
 ### Orientações para Configuração e Execução Local
@@ -264,6 +268,13 @@ Para o funcionamento completo em ambiente de produção:
    - No primeiro acesso com o banco vazio, autenticar-se com uma conta autorizada para inicializar os dados do restaurante e alterar a senha administrativa inicial na aba **Configurações**.
 4. **Assistente de IA (`GEMINI_API_KEY`):**
    - No servidor local (`server.ts`), configurar `GEMINI_API_KEY`. No GitHub Pages (hospedagem estática), o cadastro e a edição manual dos pratos continuam operando normalmente sem backend Node.js.
+
+---
+
+## 15. Apresentação do Projeto
+
+- **Vídeo curto da apresentação do projeto:** [Assistir no YouTube](https://www.youtube.com/watch?v=le1ijqOYUyw)
+- **Slides da apresentação:** [Acessar no Google Drive](https://drive.google.com/file/d/1WirzZGkxiDdzpDB5EVEznViSuBgnei_C/view?usp=sharing)
 
 ---
 

@@ -158,11 +158,17 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
       {/* Top Bar Mobile (< lg) */}
       <header className="lg:hidden sticky top-0 z-30 h-14 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 px-4 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 min-w-0">
-          <BrandMark compact logoUrl={store.logoUrl} alt={store.name} />
-          <span aria-hidden="true" className="text-slate-700">
+          <BrandMark
+            compact
+            logoUrl={store.logoUrl}
+            alt={store.name}
+            onIconClick={onSwitchToPublic}
+            iconClickLabel="Voltar para o cardápio"
+          />
+          <span aria-hidden="true" className="hidden sm:inline text-slate-700">
             /
           </span>
-          <span className="text-sm font-semibold text-slate-200 truncate">
+          <span className="hidden sm:inline text-sm font-semibold text-slate-200 truncate">
             {activeTitle}
           </span>
         </div>

@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import {
   ArrowLeft,
   Check,
+  ChevronDown,
+  ChevronUp,
   Copy,
   MapPin,
   MessageCircle,
@@ -28,6 +30,7 @@ export const OrderConfirmationView: React.FC<OrderConfirmationViewProps> = ({
   onBackToMenu,
 }) => {
   const [copied, setCopied] = useState(false);
+  const [showDetails, setShowDetails] = useState(false);
 
   const formattedMessage = buildWhatsAppOrderMessage(order, store.name);
   const waPhone = normalizeBrazilianPhoneForWa(store.phone);
@@ -66,100 +69,123 @@ export const OrderConfirmationView: React.FC<OrderConfirmationViewProps> = ({
             </span>
             .
           </p>
-          <div className="flex justify-center pt-1">
-            <StatusBadge status={order.status} modality={order.modality} />
-          </div>
+          {showDetails && (
+            <div className="flex justify-center pt-1">
+              <StatusBadge status={order.status} modality={order.modality} />
+            </div>
+          )}
         </div>
 
-        {/* Caixa de Protocolo e Estimativa (inspirada no modal Nexus) */}
-        <div className="bg-slate-800/80 rounded-2xl p-4 text-xs border border-slate-700/60 space-y-1.5">
-          <div className="flex justify-between text-slate-400">
-            <span>Número do Pedido:</span>
-            <span className="font-mono text-white font-bold">{order.code}</span>
-          </div>
-          <div className="flex justify-between text-slate-400">
-            <span>Estimativa:</span>
-            <span className="text-orange-400 font-semibold">{store.deliveryEstimate}</span>
-          </div>
+        <div className="flex justify-center">
+          <button
+            type="button"
+            onClick={() => setShowDetails((prev) => !prev)}
+            aria-expanded={showDetails}
+            aria-controls="order-confirmation-details"
+            className="min-h-[40px] px-4 py-2 rounded-xl border border-slate-700 bg-slate-800/70 hover:bg-slate-800 hover:border-slate-600 text-xs font-semibold text-slate-200 inline-flex items-center justify-center gap-2 transition-colors"
+          >
+            <span>{showDetails ? 'Ocultar detalhes do pedido' : 'Ver detalhes do pedido'}</span>
+            {showDetails ? (
+              <ChevronUp className="w-4 h-4 text-orange-400 shrink-0" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="w-4 h-4 text-orange-400 shrink-0" aria-hidden="true" />
+            )}
+          </button>
         </div>
 
-        {/* Resumo do Pedido */}
-        <div className="border-t border-b border-slate-800 py-4 space-y-3">
-          <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-            Resumo dos itens
-          </p>
-          <ul className="space-y-2 text-sm">
-            {order.items.map((item, idx) => (
-              <li key={idx} className="flex justify-between gap-3">
-                <div>
-                  <span className="font-semibold text-white">
-                    {item.quantity}x {item.name}
+        {showDetails && (
+          <div id="order-confirmation-details" className="space-y-6">
+            {/* Caixa de Protocolo e Estimativa (inspirada no modal Nexus) */}
+            <div className="bg-slate-800/80 rounded-2xl p-4 text-xs border border-slate-700/60 space-y-1.5">
+              <div className="flex justify-between text-slate-400">
+                <span>Número do Pedido:</span>
+                <span className="font-mono text-white font-bold">{order.code}</span>
+              </div>
+              <div className="flex justify-between text-slate-400">
+                <span>Estimativa:</span>
+                <span className="text-orange-400 font-semibold">{store.deliveryEstimate}</span>
+              </div>
+            </div>
+
+            {/* Resumo do Pedido */}
+            <div className="border-t border-b border-slate-800 py-4 space-y-3">
+              <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                Resumo dos itens
+              </p>
+              <ul className="space-y-2 text-sm">
+                {order.items.map((item, idx) => (
+                  <li key={idx} className="flex justify-between gap-3">
+                    <div>
+                      <span className="font-semibold text-white">
+                        {item.quantity}x {item.name}
+                      </span>
+                      {item.observation && (
+                        <p className="text-xs text-slate-400">Obs: {item.observation}</p>
+                      )}
+                    </div>
+                    <span className="tabular-nums font-semibold text-slate-200">
+                      {formatCurrency(item.unitPrice * item.quantity)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="pt-3 border-t border-slate-800 space-y-1.5 text-sm">
+                <div className="flex justify-between text-slate-400">
+                  <span>Subtotal</span>
+                  <span className="tabular-nums text-slate-200">
+                    {formatCurrency(order.subtotal)}
                   </span>
-                  {item.observation && (
-                    <p className="text-xs text-slate-400">Obs: {item.observation}</p>
-                  )}
                 </div>
-                <span className="tabular-nums font-semibold text-slate-200">
-                  {formatCurrency(item.unitPrice * item.quantity)}
-                </span>
-              </li>
-            ))}
-          </ul>
+                <div className="flex justify-between text-slate-400">
+                  <span>Taxa de entrega</span>
+                  <span className="tabular-nums text-emerald-400 font-semibold">
+                    {order.deliveryFee === 0 ? 'Grátis' : formatCurrency(order.deliveryFee)}
+                  </span>
+                </div>
+                <div className="flex justify-between font-display font-bold text-lg text-white pt-1.5">
+                  <span>Total</span>
+                  <span className="tabular-nums text-orange-400">
+                    {formatCurrency(order.total)}
+                  </span>
+                </div>
+              </div>
+            </div>
 
-          <div className="pt-3 border-t border-slate-800 space-y-1.5 text-sm">
-            <div className="flex justify-between text-slate-400">
-              <span>Subtotal</span>
-              <span className="tabular-nums text-slate-200">
-                {formatCurrency(order.subtotal)}
-              </span>
-            </div>
-            <div className="flex justify-between text-slate-400">
-              <span>Taxa de entrega</span>
-              <span className="tabular-nums text-emerald-400 font-semibold">
-                {order.deliveryFee === 0 ? 'Grátis' : formatCurrency(order.deliveryFee)}
-              </span>
-            </div>
-            <div className="flex justify-between font-display font-bold text-lg text-white pt-1.5">
-              <span>Total</span>
-              <span className="tabular-nums text-orange-400">
-                {formatCurrency(order.total)}
-              </span>
+            {/* Entrega e Pagamento */}
+            <div className="space-y-2 text-sm text-slate-300">
+              {order.modality === 'entrega' && order.address ? (
+                <p className="flex items-start gap-2">
+                  <MapPin className="w-4 h-4 text-orange-400 shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>
+                    <strong className="text-white">Entrega:</strong> {order.address.street},{' '}
+                    {order.address.number} — {order.address.neighborhood}
+                    {order.address.complement ? ` (${order.address.complement})` : ''}
+                  </span>
+                </p>
+              ) : (
+                <p className="flex items-start gap-2">
+                  <ShoppingBag className="w-4 h-4 text-orange-400 shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>
+                    <strong className="text-white">Retirada no local:</strong> {store.address}
+                  </span>
+                </p>
+              )}
+              <p>
+                <strong className="text-white">Pagamento:</strong> {order.paymentMethod}
+                {order.paymentMethod === 'Dinheiro' && order.changeFor
+                  ? ` (troco para ${formatCurrency(order.changeFor)})`
+                  : ''}
+              </p>
+              {order.generalObservation && (
+                <p>
+                  <strong className="text-white">Observações:</strong>{' '}
+                  {order.generalObservation}
+                </p>
+              )}
             </div>
           </div>
-        </div>
-
-        {/* Entrega e Pagamento */}
-        <div className="space-y-2 text-sm text-slate-300">
-          {order.modality === 'entrega' && order.address ? (
-            <p className="flex items-start gap-2">
-              <MapPin className="w-4 h-4 text-orange-400 shrink-0 mt-0.5" aria-hidden="true" />
-              <span>
-                <strong className="text-white">Entrega:</strong> {order.address.street},{' '}
-                {order.address.number} — {order.address.neighborhood}
-                {order.address.complement ? ` (${order.address.complement})` : ''}
-              </span>
-            </p>
-          ) : (
-            <p className="flex items-start gap-2">
-              <ShoppingBag className="w-4 h-4 text-orange-400 shrink-0 mt-0.5" aria-hidden="true" />
-              <span>
-                <strong className="text-white">Retirada no local:</strong> {store.address}
-              </span>
-            </p>
-          )}
-          <p>
-            <strong className="text-white">Pagamento:</strong> {order.paymentMethod}
-            {order.paymentMethod === 'Dinheiro' && order.changeFor
-              ? ` (troco para ${formatCurrency(order.changeFor)})`
-              : ''}
-          </p>
-          {order.generalObservation && (
-            <p>
-              <strong className="text-white">Observações:</strong>{' '}
-              {order.generalObservation}
-            </p>
-          )}
-        </div>
+        )}
 
         {/* Encaminhamento via WhatsApp */}
         <div className="rounded-2xl bg-slate-800/70 border border-slate-700 p-4 space-y-3">
@@ -213,7 +239,7 @@ export const OrderConfirmationView: React.FC<OrderConfirmationViewProps> = ({
           className="w-full min-h-[48px] px-4 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors whitespace-nowrap shadow-lg shadow-orange-500/20"
         >
           <ArrowLeft className="w-4 h-4 shrink-0" aria-hidden="true" />
-          <span>Fazer Outro Pedido</span>
+          <span>Voltar ao Cardápio</span>
         </button>
       </div>
     </div>

@@ -31,7 +31,6 @@ export default defineConfig(() => {
           theme_color: '#020617',
           background_color: '#020617',
           display: 'standalone',
-          orientation: 'portrait-primary',
           lang: 'pt-BR',
           start_url: normalizedBase,
           scope: normalizedBase,
@@ -57,10 +56,38 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          globPatterns: ['**/*.{js,css,html,ico,png,jpg,svg,woff,woff2}'],
+          globPatterns: ['**/*.{js,css,html,ico,png,jpg,jpeg,webp,svg,woff,woff2}'],
           maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
           navigateFallbackDenylist: [/^\/api\//, /Privacidade\.html$/],
           runtimeCaching: [
+            {
+              urlPattern: /^https:\/\/(firebasestorage\.googleapis\.com|storage\.googleapis\.com)\/.*/i,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'firebase-images-cache',
+                expiration: {
+                  maxEntries: 150,
+                  maxAgeSeconds: 60 * 60 * 24 * 30,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
+            {
+              urlPattern: ({ request }) => request.destination === 'image',
+              handler: 'StaleWhileRevalidate',
+              options: {
+                cacheName: 'app-images-cache',
+                expiration: {
+                  maxEntries: 150,
+                  maxAgeSeconds: 60 * 60 * 24 * 14,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
               handler: 'CacheFirst',
@@ -99,14 +126,14 @@ export default defineConfig(() => {
     ],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(import.meta.dirname, '.'),
       },
     },
     build: {
       rollupOptions: {
         input: {
-          main: path.resolve(__dirname, 'index.html'),
-          privacidade: path.resolve(__dirname, 'Privacidade.html'),
+          main: path.resolve(import.meta.dirname, 'index.html'),
+          privacidade: path.resolve(import.meta.dirname, 'Privacidade.html'),
         },
       },
     },

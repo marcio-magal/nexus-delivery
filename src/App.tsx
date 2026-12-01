@@ -23,6 +23,20 @@ import {
   showNewOrderBrowserNotification,
   unlockNotificationAudio,
 } from './utils/notifications';
+import {
+  areProductsEqual,
+  areStoreSettingsEqual,
+  loadCachedPublicProducts,
+  loadCachedPublicStore,
+  prewarmImages,
+  saveCachedPublicProducts,
+  saveCachedPublicStore,
+} from './utils/publicMenuCache';
+import {
+  popNexusRouteIfActive,
+  pushNexusRoute,
+  subscribeAppHistory,
+} from './utils/appHistory';
 import { authService } from './services/authService';
 import { dataStore } from './services/dataStore';
 import { ErrorBoundary } from './components/ErrorBoundary';
@@ -47,11 +61,22 @@ function AppContent() {
   const [needsPasscode, setNeedsPasscode] = useState(false);
   const authInFlightRef = useRef(false);
 
-  const [store, setStore] = useState<StoreSettings>(INITIAL_STORE_SETTINGS);
+  const [initialProductsCache] = useState(() => loadCachedPublicProducts());
+
+  const [store, setStore] = useState<StoreSettings>(
+    () => loadCachedPublicStore() ?? INITIAL_STORE_SETTINGS
+  );
   const storeRef = useRef<StoreSettings>(store);
   storeRef.current = store;
 
-  const [publicProducts, setPublicProducts] = useState<Product[]>([]);
+  const [publicProducts, setPublicProducts] = useState<Product[]>(
+    initialProductsCache.products
+  );
+  const publicProductsRef = useRef<Product[]>(publicProducts);
+  publicProductsRef.current = publicProducts;
+  const [publicProductsLoading, setPublicProductsLoading] = useState(
+    !initialProductsCache.hasSnapshot
+  );
   const [adminProducts, setAdminProducts] = useState<Product[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
   const [focusedOrderId, setFocusedOrderId] = useState<string | null>(null);
@@ -65,19 +90,83 @@ function AppContent() {
   const ordersHydratedRef = useRef(false);
   const knownOrderIdsRef = useRef<Set<string>>(new Set());
 
+  const isTransientFirestoreNetworkError = (err: unknown): boolean => {
+    const raw = (err instanceof Error ? err.message : String(err)).toLowerCase();
+    if (
+      raw.includes('permission-denied') ||
+      raw.includes('permission_denied') ||
+      raw.includes('missing or insufficient permissions')
+    ) {
+      return false;
+    }
+    return (
+      raw.includes('unavailable') ||
+      raw.includes('the client is offline') ||
+      raw.includes('could not reach cloud firestore backend') ||
+      raw.includes('network')
+    );
+  };
+
   if (syncError) {
     throw syncError;
   }
 
+  useEffect(() => {
+    return subscribeAppHistory((route) => {
+      if (route === 'admin') {
+        setArea('admin');
+      } else {
+        setArea('public');
+      }
+    });
+  }, []);
+
+  const navigateToAdmin = () => {
+    pushNexusRoute('admin');
+    setArea('admin');
+  };
+
+  const navigateToPublic = () => {
+    setArea('public');
+    popNexusRouteIfActive('admin');
+  };
+
   // Assinaturas públicas em tempo real (somente leitura pública permitida nas regras)
   useEffect(() => {
+    prewarmImages([
+      storeRef.current.logoUrl,
+      ...publicProductsRef.current.map((p) => p.imageUrl),
+    ]);
+
     const unsubStore = dataStore.subscribeStore(
-      (nextStore) => setStore(nextStore),
-      (err) => setSyncError(err)
+      (nextStore) => {
+        saveCachedPublicStore(nextStore);
+        prewarmImages([nextStore.logoUrl]);
+        if (!areStoreSettingsEqual(storeRef.current, nextStore)) {
+          setStore(nextStore);
+        }
+      },
+      (err) => {
+        if (!isTransientFirestoreNetworkError(err)) {
+          setSyncError(err);
+        }
+      }
     );
     const unsubPublicProducts = dataStore.subscribePublicProducts(
-      (list) => setPublicProducts(list),
-      (err) => setSyncError(err)
+      (list) => {
+        saveCachedPublicProducts(list);
+        prewarmImages(list.map((p) => p.imageUrl));
+        if (!areProductsEqual(publicProductsRef.current, list)) {
+          setPublicProducts(list);
+        }
+        setPublicProductsLoading(false);
+      },
+      (err) => {
+        setPublicProductsLoading(false);
+        if (!isTransientFirestoreNetworkError(err)) {
+          setSyncError(err);
+        }
+      }
     );
     return () => {
       unsubStore();
@@ -145,7 +234,13 @@ function AppContent() {
         await dataStore.syncCatalogCategoriesAndCoverage();
       } catch (err) {
         if (!cancelled) {
-          setSyncError(err instanceof Error ? err : new Error(String(err)));
+          if (isTransientFirestoreNetworkError(err)) {
+            setAdminActionError(
+              'Conexão instável com o Firebase no momento. Tentando reconectar automaticamente.'
+            );
+          } else {
+            setSyncError(err instanceof Error ? err : new Error(String(err)));
+          }
         }
       }
     };
@@ -160,7 +255,15 @@ function AppContent() {
 
     const unsubAdminProducts = dataStore.subscribeAdminProducts(
       (list) => setAdminProducts(list),
-      (err) => setSyncError(err)
+      (err) => {
+        if (isTransientFirestoreNetworkError(err)) {
+          setAdminActionError(
+            'Conexão instável ao sincronizar o cardápio. Verifique sua internet.'
+          );
+        } else {
+          setSyncError(err);
+        }
+      }
     );
     const unsubOrders = dataStore.subscribeAdminOrders(
       (list) => {
@@ -182,6 +285,7 @@ function AppContent() {
                   storeRef.current.name,
                   storeRef.current.logoUrl,
                   (clickedOrderId) => {
+                    pushNexusRoute('admin');
                     setArea('admin');
                     setOrdersFilter('Ativos');
                     setAdminTab('orders');
@@ -194,7 +298,15 @@ function AppContent() {
         }
         setOrders(list);
       },
-      (err) => setSyncError(err)
+      (err) => {
+        if (isTransientFirestoreNetworkError(err)) {
+          setAdminActionError(
+            'Conexão instável ao sincronizar os pedidos. Verifique sua internet.'
+          );
+        } else {
+          setSyncError(err);
+        }
+      }
     );
 
     return () => {
@@ -369,15 +481,16 @@ function AppContent() {
     await authService.signOutAdmin();
     setAdminUnlocked(false);
     setNeedsPasscode(false);
-    setArea('public');
+    navigateToPublic();
   };
 
   if (area === 'public') {
     return (
       <PublicMenuPage
         products={publicProducts}
+        isLoadingProducts={publicProductsLoading}
         store={store}
-        onSwitchToAdmin={() => setArea('admin')}
+        onSwitchToAdmin={navigateToAdmin}
         onPlaceOrder={handlePlaceOrder}
       />
     );
@@ -405,7 +518,6 @@ function AppContent() {
         onEmailPasswordSignIn={handleEmailPasswordSignIn}
         onVerifyPasscode={handleVerifyPasscode}
         onSwitchAccount={() => void authService.signOutAdmin()}
-        onBackToMenu={() => setArea('public')}
       />
     );
   }
@@ -417,7 +529,7 @@ function AppContent() {
       store={store}
       onToggleStoreOpen={() => void handleToggleStoreOpen()}
       activeOrdersCount={activeOrdersCount}
-      onSwitchToPublic={() => setArea('public')}
+      onSwitchToPublic={navigateToPublic}
       onLockAdmin={handleSignOut}
     >
       {adminActionError && (

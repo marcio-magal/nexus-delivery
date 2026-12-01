@@ -1,7 +1,5 @@
 # PRD — Documento de Requisitos do Produto | Nexus Delivery
 
-[← Voltar para o README.md](../README.md)
-
 ## 1. Visão Geral do Produto
 
 O **Nexus Delivery** é uma aplicação web responsiva (*mobile-first*) criada para pequenos restaurantes e marmitarias que hoje recebem pedidos pelo WhatsApp de forma desorganizada.
@@ -124,7 +122,3 @@ Para viabilizar a rotina do Seu Raimundo sem complexidade, adotam-se as seguinte
 - Integração oficial com API do WhatsApp Business.
 - Integração com marketplaces externos (iFood, Rappi, etc.).
 - Controle completo de estoque, fluxo de caixa/ERP ou programa de fidelidade/cupons.
-
----
-
-[← Voltar para o README.md](../README.md)
